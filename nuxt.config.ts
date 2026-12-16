@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite';
 import { SITE_URL, SITE_DESCRIPTION, SITE_TITLE } from './config';
 
 export default defineNuxtConfig({
@@ -7,9 +8,63 @@ export default defineNuxtConfig({
         enabled: true
     },
     modules: [
+        '@nuxt/content',
+        '@nuxt/fonts',
+        '@nuxt/image',
+        '@nuxt/icon',
         '@nuxtjs/sitemap',
         'nuxt-gtag'
     ],
+    content: {
+        experimental: {
+            sqliteConnector: 'native'
+        }
+    },
+    typescript: {
+        strict: true
+    },
+    vite: {
+        plugins: [
+            tailwindcss()
+        ]
+    },
+    fonts: {
+        families: [
+            {
+                name: 'Geist',
+                provider: 'google',
+                weights: [600, 700],
+                styles: ['normal']
+            },
+            {
+                name: 'Inter',
+                provider: 'google',
+                weights: [400, 500, 600],
+                styles: ['normal']
+            },
+            {
+                name: 'JetBrains Mono',
+                provider: 'google',
+                weights: [400, 500],
+                styles: ['normal']
+            }
+        ]
+    },
+    icon: {
+        serverBundle: {
+            collections: ['tabler']
+        },
+        clientBundle: {
+            scan: true
+        },
+        fallbackToApi: false
+    },
+    nitro: {
+        prerender: {
+            crawlLinks: true,
+            routes: ['/']
+        }
+    },
     app: {
         head: {
             title: `${ SITE_TITLE }`,
@@ -26,31 +81,32 @@ export default defineNuxtConfig({
                     content: `${ SITE_DESCRIPTION }`
                 },
                 {
+                    name: 'color-scheme',
+                    content: 'light dark'
+                },
+                {
+                    name: 'theme-color',
+                    content: '#FFFFFF',
+                    media: '(prefers-color-scheme: light)'
+                },
+                {
+                    name: 'theme-color',
+                    content: '#0B1220',
+                    media: '(prefers-color-scheme: dark)'
+                },
+                {
                     name: 'viewport',
                     content: 'width=device-width, initial-scale=1, viewport-fit=cover'
-                },
+                }
+            ],
+            script: [
                 {
-                    name: 'og:title',
-                    content: `${ SITE_TITLE }`
-                },
-                {
-                    name: 'og:description',
-                    content: `${ SITE_DESCRIPTION }`
-                },
-                {
-                    name: 'og:image',
-                    content: `${ SITE_URL }/favicon.png`
-                },
-                {
-                    name: 'og:url',
-                    content: `${ SITE_URL }`
+                    // Sets the theme class before first paint (no flash). Keep in sync with useTheme.
+                    innerHTML: "try{var t=localStorage.getItem('ff-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}",
+                    tagPosition: 'head'
                 }
             ],
             link: [
-                {
-                    rel: 'canonical',
-                    href: `${ SITE_URL }`
-                },
                 {
                     rel: 'icon',
                     type: 'image/x-icon',
@@ -60,7 +116,7 @@ export default defineNuxtConfig({
         }
     },
     css: [
-        '@/assets/sass/styles.scss'
+        '~/assets/css/main.css'
     ],
     site: {
         url: `${ SITE_URL }`,

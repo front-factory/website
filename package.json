@@ -15,14 +15,24 @@
     "devDependencies": {
         "@commitlint/cli": "^21.2.3",
         "@commitlint/config-conventional": "^21.2.3",
-        "husky": "^9.1.7"
+        "@front-factory/eslint-config": "^3.0.0",
+        "eslint": "^10.17.0",
+        "husky": "^9.1.7",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.76.0",
+        "vue-tsc": "^3.4.2"
     },
     "dependencies": {
+        "@iconify-json/tabler": "^1.2.52",
+        "@nuxt/content": "^3.17.0",
+        "@nuxt/fonts": "^1.2.2",
+        "@nuxt/icon": "^2.6.5",
+        "@nuxt/image": "^2.2.1",
         "@nuxtjs/sitemap": "^8.6.1",
-        "@unsass/rem": "^2.6.0",
+        "@tailwindcss/vite": "^4.3.5",
         "nuxt": "^4.6.1",
         "nuxt-gtag": "^5.0.0",
-        "sass": "^1.105.1",
+        "tailwindcss": "^4.3.5",
         "vue": "^3.5.43",
         "vue-router": "^5.4.0"
     }
