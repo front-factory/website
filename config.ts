@@ -5,3 +5,5 @@ export const SITE_DESCRIPTION = 'Développeur front-end senior freelance : refon
 export const CAREER_START_YEAR = 2012;
 // Hides Réalisations (pages, links, sitemap) until the content is ready.
 export const SHOW_PROJECTS = false;
+// Hides the availability badge until the date is confirmed.
+export const SHOW_AVAILABILITY = false;

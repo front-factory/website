@@ -18,3 +18,4 @@
 - Header is `fixed` (page offset 102px, 92px <= 1024px), transparent at the top, `is-scrolled` look (glass bar) as soon as scrollY > 0.
 - Réalisations is hidden by the `SHOW_PROJECTS` flag in `config.ts` (pages 404, excluded from sitemap, no link) until the content is ready; otherwise it is data-driven: when the `projects` collection is empty, the home section, the "Ils m'ont fait confiance" clients logos, bento card, nav entries (header, footer, mobile menu, palette) and other `/realisations` buttons are hidden (`useNavLinks`, `useProjectsAvailable`).
 - The CV is the source of truth for site wording; location facts = Saint-Sébastien-sur-Loire, Nantes kept only in SEO/marketing strings.
+- The availability badge is hidden by the `SHOW_AVAILABILITY` flag in `config.ts` until the date is confirmed.

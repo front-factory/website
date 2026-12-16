@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { SHOW_AVAILABILITY } from '~~/config';
+
 const navLinks = useNavLinks();
 const isActive = useNavActive();
 const { toggle: toggleTheme } = useTheme();
@@ -93,6 +95,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                     <span class="flex dark:hidden"><Icon name="tabler:moon" size="18"/></span>
                     <span class="hidden dark:flex"><Icon name="tabler:sun" size="18"/></span>
                 </button>
+                <div v-if="SHOW_AVAILABILITY" class="hidden whitespace-nowrap md:block nav:hidden">
+                    <AvailabilityBadge/>
+                </div>
                 <div class="hidden nav:block">
                     <BaseButton to="/contact" class="whitespace-nowrap">
                         <template #leading>
