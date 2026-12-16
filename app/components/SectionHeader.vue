@@ -13,7 +13,7 @@ withDefaults(defineProps<{
 <template>
     <div class="flex flex-wrap items-end justify-between gap-6">
         <div class="flex flex-col gap-4">
-            <span class="label-mono-lg text-muted">{{ label }}</span>
+            <span class="label-mono-lg text-accent">{{ label }}</span>
             <component
                 :is="as"
                 :id="titleId"

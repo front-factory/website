@@ -13,8 +13,8 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-    <div class="flex h-full flex-col gap-5 rounded-card bg-surface p-8">
-        <span class="grid size-[52px] place-items-center rounded-full bg-inv text-cyan">
+    <div class="flex h-full flex-col gap-5 rounded-card bg-bg p-8">
+        <span class="grid size-[52px] place-items-center rounded-full bg-cyan text-navy">
             <Icon :name="icon" size="24"/>
         </span>
         <h3 class="font-display font-semibold tracking-[-0.018em]" :class="home ? 'text-[26px] leading-[1.15]' : 'text-2xl leading-[1.2]'">{{ title }}</h3>

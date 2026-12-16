@@ -5,13 +5,50 @@ const { toggle: toggleTheme } = useTheme();
 const menuOpen = ref(false);
 const scrolled = ref(false);
 
+const nav = useTemplateRef<HTMLElement>('nav');
+const indicator = reactive({ left: 0, width: 0, visible: false });
+// Becomes true once the sliding indicator is measured: until then the active link paints its own background (SSR).
+const placed = ref(false);
+const hovered = ref(-1);
+const activeIndex = computed(() => navLinks.value.findIndex(link => isActive(link.to)));
+// Link under the indicator: the hovered one, else the active one (-1: none, indicator hidden).
+const target = computed(() => hovered.value >= 0 ? hovered.value : activeIndex.value);
+
+function placeIndicator() {
+    // The indicator is the last child of the nav, after the links.
+    const link = nav.value?.children[target.value] as HTMLElement | undefined;
+
+    if (link && link.offsetWidth > 0) {
+        indicator.left = link.offsetLeft;
+        indicator.width = link.offsetWidth;
+        indicator.visible = true;
+    } else {
+        indicator.visible = false;
+    }
+
+    placed.value = true;
+}
+
 function onScroll() {
     scrolled.value = window.scrollY > 0;
 }
 
+watch([target, () => navLinks.value.length], placeIndicator, { flush: 'post' });
+
 onMounted(() => {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    placeIndicator();
+    // Link widths depend on the font; the observer also covers resizes and the nav leaving `display: none`.
+    document.fonts.ready.then(placeIndicator);
+    const observer = new ResizeObserver(placeIndicator);
+
+    if (nav.value) {
+        observer.observe(nav.value);
+    }
+
+    onBeforeUnmount(() => observer.disconnect());
 });
 
 onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
@@ -22,23 +59,32 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
         class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-200"
         :class="scrolled ? 'bg-glass-bar shadow-[0_1px_0_var(--line)] backdrop-blur-md' : ''"
     >
-        <div class="container-site grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div class="container-site grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-6 nav:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
             <AppLogo priority class="max-md:[&_img]:h-8"/>
 
             <nav
+                ref="nav"
                 aria-label="Navigation principale"
-                class="hidden gap-1 rounded-pill border border-line bg-glass p-1.5 shadow-[0_10px_30px_rgba(11,18,32,0.08)] backdrop-blur-md lg:flex"
+                class="relative hidden gap-1 rounded-pill border border-line bg-glass p-1.5 shadow-[0_10px_30px_rgba(11,18,32,0.08)] backdrop-blur-md nav:flex"
+                @mouseleave="hovered = -1"
             >
                 <NuxtLink
-                    v-for="link in navLinks"
+                    v-for="(link, index) in navLinks"
                     :key="link.to"
                     :to="link.to"
                     :aria-current="isActive(link.to) ? 'page' : undefined"
-                    class="inline-flex min-h-10 items-center rounded-pill px-[18px] text-[15px] font-medium"
-                    :class="isActive(link.to) ? 'bg-sel text-sel-fg' : 'text-ink'"
+                    class="relative z-10 inline-flex min-h-10 items-center rounded-pill px-[18px] text-[15px] font-medium transition-colors duration-200"
+                    :class="placed ? (index === target ? 'text-sel-fg' : 'text-ink') : (isActive(link.to) ? 'bg-sel text-sel-fg' : 'text-ink')"
+                    @mouseenter="hovered = index"
                 >
                     {{ link.label }}
                 </NuxtLink>
+                <span
+                    aria-hidden="true"
+                    class="pointer-events-none absolute top-1.5 h-10 rounded-pill bg-sel transition-[left,width,opacity] duration-[.35s,.35s,.2s] ease-[cubic-bezier(.2,.8,.2,1)]"
+                    :class="indicator.visible ? 'opacity-100' : 'opacity-0'"
+                    :style="{ left: `${ indicator.left }px`, width: `${ indicator.width }px` }"
+                />
             </nav>
 
             <div class="flex items-center gap-2 justify-self-end">
@@ -51,15 +97,15 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                     <span class="flex dark:hidden"><Icon name="tabler:moon" size="18"/></span>
                     <span class="hidden dark:flex"><Icon name="tabler:sun" size="18"/></span>
                 </button>
-                <div class="hidden lg:block">
-                    <BaseButton to="/contact">
+                <div class="hidden nav:block">
+                    <BaseButton to="/contact" class="whitespace-nowrap">
                         <template #leading>
                             <Icon name="tabler:mail" size="18"/>
                         </template>
                         Me contacter
                     </BaseButton>
                 </div>
-                <div class="lg:hidden">
+                <div class="nav:hidden">
                     <BaseButton variant="dark" size="sm" aria-haspopup="dialog" @click="menuOpen = true">
                         <template #leading>
                             <Icon name="tabler:menu-2" size="18"/>

@@ -10,10 +10,10 @@
 - Content lives in @nuxt/content; placeholders `[…]` stay in data (escaped `\[…\]` in Markdown) so the owner fills them without touching components.
 - `experimental.sqliteConnector: 'native'` for @nuxt/content: uses `node:sqlite` (Node >= 24), no native dependency.
 - `.vue` files are not linted yet: `@front-factory/eslint-config` has no Vue support, pending a decision on eslint-plugin-vue.
-- Mockup breakpoints map to Tailwind `md` = 721px and `lg` = 1025px (exact equivalent of the mockup's max-width 720/1024).
+- Mockup breakpoints map to Tailwind `md` = 721px and `lg` = 1025px (exact equivalent of the mockup's max-width 720/1024); the header collapses at max-width 1200 (`nav` = 1201px), page offset and container padding stay on `lg`.
 - SEO is set per page via `usePageSeo` (title, OG, canonical from route + `SITE_URL`); `og:image` is the logo until a 1200x630 image exists.
 - The hero DevTools frame around "tiennent" is always visible on desktop (>= 1025px) and hidden below, per user decision (supersedes the hover-only brief).
-- Theme = semantic CSS vars (bg, ink, accent, inv...) switched by a `dark` class on `<html>`; system preference by default, the header toggle forces a theme and stores it in localStorage `ff-theme`; inline head script avoids the flash.
+- Theme = semantic CSS vars (bg, ink, accent, inv...) plus `--tint` / `--grid` (hero grid, tinted bands), switched by a `dark` class on `<html>`; system preference by default, the header toggle forces a theme and stores it in localStorage `ff-theme`; inline head script avoids the flash.
 - Geist (600/700) replaces Bricolage Grotesque for headings (tracking scaled x0.9); the primary CTA follows the accent (`--cta-bg`), the orange is gone.
 - Header is `fixed` (page offset 102px, 92px <= 1024px), transparent at the top, `is-scrolled` look (glass bar) as soon as scrollY > 0.
-- Réalisations is data-driven: when the `projects` collection is empty, the home section, bento card, nav entries (header, footer, mobile menu, palette) and other `/realisations` buttons are hidden (`useNavLinks`, `useProjectsAvailable`).
+- Réalisations is hidden by the `SHOW_PROJECTS` flag in `config.ts` (pages 404, excluded from sitemap, no link) until the content is ready; otherwise it is data-driven: when the `projects` collection is empty, the home section, the "Ils m'ont fait confiance" clients logos, bento card, nav entries (header, footer, mobile menu, palette) and other `/realisations` buttons are hidden (`useNavLinks`, `useProjectsAvailable`).

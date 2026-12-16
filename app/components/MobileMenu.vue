@@ -25,9 +25,9 @@ watch(() => route.fullPath, () => {
     open.value = false;
 });
 
-// The dialog is hidden from 1025px up: close it so the scroll lock does not outlive it.
+// The dialog is hidden from 1201px up: close it so the scroll lock does not outlive it.
 onMounted(() => {
-    const desktop = window.matchMedia('(min-width: 1025px)');
+    const desktop = window.matchMedia('(min-width: 1201px)');
 
     function onChange(event: MediaQueryListEvent) {
         if (event.matches) {
@@ -44,7 +44,7 @@ onMounted(() => {
     <dialog
         ref="dialog"
         aria-labelledby="mobile-menu-title"
-        class="fixed inset-0 m-0 size-full max-h-none max-w-none bg-navy p-0 text-white lg:hidden"
+        class="fixed inset-0 m-0 size-full max-h-none max-w-none bg-navy p-0 text-white nav:hidden"
         @close="open = false"
     >
         <div class="flex min-h-full flex-col gap-8 px-6 pb-10 pt-8 md:px-10">

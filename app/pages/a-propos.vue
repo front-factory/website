@@ -15,7 +15,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
     <section class="container-site pt-[72px]">
         <div class="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div class="flex flex-col gap-6">
-                <span class="label-mono-lg text-muted">À propos</span>
+                <span class="label-mono-lg text-accent">À propos</span>
                 <h1 class="font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
                     Bonjour, je suis <span class="text-accent">Boris</span>.
                 </h1>
@@ -44,21 +44,23 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
         </div>
     </section>
 
-    <section aria-labelledby="principes-title" class="container-site flex flex-col gap-12 pt-[120px]">
-        <div class="flex flex-col gap-4">
-            <span class="label-mono-lg text-muted">Ce qui me guide</span>
-            <h2 id="principes-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Ma façon de travailler</h2>
-        </div>
-        <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <li v-for="principle in principles" :key="principle.title" class="grid-odd-full">
-                <FeatureCard :icon="principle.icon" :title="principle.title" :text="principle.text"/>
-            </li>
-        </ul>
-    </section>
+    <div class="tint-band">
+        <section aria-labelledby="principes-title" class="container-site flex flex-col gap-12">
+            <div class="flex flex-col gap-4">
+                <span class="label-mono-lg text-accent">Ce qui me guide</span>
+                <h2 id="principes-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Ma façon de travailler</h2>
+            </div>
+            <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <li v-for="principle in principles" :key="principle.title" class="grid-odd-full">
+                    <FeatureCard :icon="principle.icon" :title="principle.title" :text="principle.text"/>
+                </li>
+            </ul>
+        </section>
+    </div>
 
     <section aria-labelledby="stack-title" class="container-site flex flex-col gap-12 pt-[120px]">
         <div class="flex flex-col gap-4">
-            <span class="label-mono-lg text-muted">Stack &amp; outils</span>
+            <span class="label-mono-lg text-accent">Stack &amp; outils</span>
             <h2 id="stack-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Mes outils au quotidien</h2>
         </div>
         <ul class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -73,7 +75,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 
     <section v-if="experience?.items.length" aria-labelledby="parcours-title" class="container-site flex flex-col gap-8 pt-[120px]">
         <div class="flex flex-col gap-4">
-            <span class="label-mono-lg text-muted">Parcours</span>
+            <span class="label-mono-lg text-accent">Parcours</span>
             <h2 id="parcours-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Expérience</h2>
         </div>
         <ul class="border-b border-line">

@@ -18,7 +18,7 @@ const form = reactive({
 
 const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle');
 
-const fieldClass = 'min-h-[52px] w-full rounded-field border border-line-strong bg-bg px-4 py-3 text-base text-ink';
+const fieldClass = 'min-h-[52px] w-full rounded-field border border-field bg-bg px-4 py-3 text-base text-ink';
 
 // Posts the form to the server API, which sends it through Resend; `website` is the honeypot field.
 async function submit() {
@@ -37,7 +37,7 @@ async function submit() {
     <section class="container-site pt-[72px]">
         <div class="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
             <div class="flex flex-col gap-6">
-                <span class="label-mono-lg text-muted">Contact</span>
+                <span class="label-mono-lg text-accent">Contact</span>
                 <h1 class="font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">Parlons de votre projet.</h1>
                 <p class="text-lg leading-[1.6] text-body">
                     Un email suffit pour démarrer : décrivez votre contexte, vos délais et ce que vous attendez. Je reviens vers vous personnellement.
@@ -48,9 +48,9 @@ async function submit() {
                 >
                     <span class="flex min-w-0 flex-col gap-2">
                         <span class="label-mono text-dark-label">Email</span>
-                        <span class="whitespace-nowrap font-display text-[clamp(19px,5vw,28px)] font-semibold tracking-[-0.018em]">{{ site.email }}</span>
+                        <span class="break-all font-display md:whitespace-nowrap md:break-normal text-[clamp(19px,5vw,28px)] font-semibold tracking-[-0.018em]">{{ site.email }}</span>
                     </span>
-                    <span class="hidden size-14 shrink-0 place-items-center rounded-full bg-cyan text-navy md:grid" aria-hidden="true">
+                    <span class="grid size-14 shrink-0 place-items-center rounded-full bg-cyan text-navy" aria-hidden="true">
                         <Icon name="tabler:arrow-right" size="20"/>
                     </span>
                 </a>
@@ -94,7 +94,7 @@ async function submit() {
                     <div class="flex flex-wrap gap-2">
                         <label v-for="type in projectTypes" :key="type" class="relative">
                             <input v-model="form.type" type="radio" name="type" :value="type" class="peer absolute inset-0 size-full cursor-pointer opacity-0">
-                            <span class="inline-flex min-h-11 items-center rounded-pill border border-line-strong bg-bg px-4 text-[15px] font-medium text-ink peer-checked:border-sel peer-checked:bg-sel peer-checked:text-sel-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">{{ type }}</span>
+                            <span class="inline-flex min-h-11 items-center rounded-pill border border-line-strong bg-bg px-4 text-[15px] font-medium text-ink peer-checked:border-sel peer-checked:bg-sel peer-checked:text-sel-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent">{{ type }}</span>
                         </label>
                     </div>
                 </fieldset>
