@@ -26,7 +26,7 @@ useSeoMeta({
             </p>
             <div class="flex flex-wrap justify-center gap-3 pt-2">
                 <BaseButton to="/" variant="dark" size="lg">Retour à l'accueil</BaseButton>
-                <BaseButton v-if="hasProjects" to="/realisations"variant="outline" size="lg">
+                <BaseButton v-if="hasProjects" to="/realisations" variant="outline" size="lg">
                     Voir les réalisations
                     <template #trailing>
                         <Icon name="tabler:arrow-right" size="20"/>

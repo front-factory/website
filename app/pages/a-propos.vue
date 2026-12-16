@@ -34,7 +34,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                         </template>
                         Écrire un email
                     </BaseButton>
-                    <BaseButton v-if="hasProjects" to="/realisations"variant="outline" size="lg">
+                    <BaseButton v-if="hasProjects" to="/realisations" variant="outline" size="lg">
                         Voir les réalisations
                         <template #trailing>
                             <Icon name="tabler:arrow-right" size="20"/>
