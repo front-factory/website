@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { principles, stackGroups } from '~/data/about';
 
-const description = 'Boris Damevin, développeur front‑end senior freelance à Nantes : Vue, Nuxt, TypeScript, design systems et applications métier.';
+const description = 'Boris Damevin, développeur front‑end senior freelance à Nantes : Vue, Nuxt, TypeScript, Design Systems et workflows de qualité.';
 
 usePageSeo({ title: 'À propos', description });
 
@@ -20,10 +20,10 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                     Bonjour, je suis <span class="text-accent">Boris</span>.
                 </h1>
                 <p class="text-lg leading-[1.6] text-body">
-                    Développeur front&#8209;end senior depuis plus de {{ yearsOfExperience }} ans, je conçois et livre des interfaces web pour des équipes produit. Vue et Nuxt sont mon cœur de métier, TypeScript mon quotidien, et je travaille le front&#8209;end au sens large : design systems, performance, applications métier.
+                    Développeur front&#8209;end senior depuis plus de {{ yearsOfExperience }} ans, dont plusieurs postes de lead technique, je conçois des interfaces fiables, performantes et évolutives. Vue et Nuxt sont mon cœur de métier, au service de refontes d'architecture, de Design Systems et de workflows de qualité, avec une exigence technique guidée par la sensibilité UX.
                 </p>
                 <p class="text-lg leading-[1.6] text-body">
-                    Basé à Nantes, j'interviens en freelance sous le nom Front Factory. [Une phrase plus personnelle : ce qui vous motive, votre façon de travailler.]
+                    Basé à Saint&#8209;Sébastien&#8209;sur&#8209;Loire, près de Nantes, j'interviens en télétravail ou en présentiel, en freelance sous le nom Front Factory. J'accompagne mes clients du cadrage technique aux choix d'architecture, avec une vision stratégique et des recommandations structurantes sur tout le cycle projet.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
                     <BaseButton to="/contact" size="lg">

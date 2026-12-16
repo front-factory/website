@@ -15,12 +15,12 @@ export const principles: Principle[] = [
     {
         icon: 'tabler:code',
         title: 'Du code qui dure',
-        text: 'Lisible, typé et documenté : un code que votre équipe peut reprendre et faire évoluer sans moi.'
+        text: 'Lisible, typé et testé : un code que votre équipe peut reprendre et faire évoluer sans moi.'
     },
     {
         icon: 'tabler:components',
         title: 'Le design au service du produit',
-        text: 'Des interfaces cohérentes, appuyées sur un design system plutôt que sur des retouches au cas par cas.'
+        text: 'Des interfaces cohérentes, appuyées sur un Design System et guidées par la sensibilité UX plutôt que sur des retouches au cas par cas.'
     },
     {
         icon: 'tabler:message',
@@ -30,8 +30,8 @@ export const principles: Principle[] = [
 ];
 
 export const stackGroups: StackGroup[] = [
-    { label: 'Cœur', items: ['Vue 3', 'Nuxt', 'TypeScript'] },
-    { label: 'Interface', items: ['Tailwind CSS', 'Design tokens'] },
-    { label: 'Données', items: ['Pinia', 'Supabase'] },
-    { label: 'Outillage', items: ['Vite', 'ESLint', 'Docker'] }
+    { label: 'Cœur', items: ['Vue', 'Nuxt', 'TypeScript'] },
+    { label: 'Interface', items: ['Sass', 'Design System', 'Accessibilité'] },
+    { label: 'Qualité', items: ['Tests unitaires', 'Playwright', 'Cypress'] },
+    { label: 'Outillage', items: ['Vite', 'Docker', 'Figma', 'Vercel', 'Netlify', 'AWS', 'Supabase'] }
 ];

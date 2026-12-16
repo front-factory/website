@@ -7,5 +7,5 @@ export const realisationsIntro = '[Une phrase d\'introduction sur vos réalisati
 export const categories: { value: CategoryValue; label: string }[] = [
     { value: 'metier', label: 'Applications métier' },
     { value: 'design-system', label: 'Design systems' },
-    { value: 'migration-audit', label: 'Migration & audit' }
+    { value: 'migration-audit', label: 'Migration & refonte' }
 ];

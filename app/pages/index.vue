@@ -32,7 +32,7 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
             </h1>
             <div class="flex flex-wrap items-end justify-between gap-10 pt-3">
                 <p class="max-w-[560px] text-xl leading-[1.55] text-body">
-                    Boris Damevin, {{ yearsOfExperience }} ans à construire des applications web. Vue et Nuxt au cœur, TypeScript partout, et le front-end au sens large : design systems, performance, interfaces métier exigeantes.
+                    Boris Damevin, plus de {{ yearsOfExperience }} ans d'expérience front-end, dont plusieurs postes de lead technique. Vue et Nuxt au cœur, TypeScript partout, au service de refontes d'architecture, de Design Systems et de workflows de qualité.
                 </p>
                 <div class="flex flex-col items-start gap-3">
                     <BaseButton to="/contact" size="lg">
@@ -62,7 +62,7 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
         >
             <span class="label-mono text-dark-label">Réalisations</span>
             <span class="flex items-end justify-between gap-4">
-                <span class="font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.018em]">Applications métier, design systems, sites Nuxt</span>
+                <span class="font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.018em]">Refontes d'architecture, Design Systems, sites Nuxt</span>
                 <Icon name="tabler:arrow-up-right" size="28" class="shrink-0"/>
             </span>
         </component>

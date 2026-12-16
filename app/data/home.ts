@@ -12,26 +12,26 @@ export type MethodStep = {
     text: string;
 };
 
-export const stack = ['Vue 3', 'Nuxt', 'TypeScript', 'Tailwind'];
+export const stack = ['Vue', 'Nuxt', 'TypeScript', 'Sass'];
 
 export const services: Service[] = [
     {
         icon: 'tabler:code',
         title: 'Développement front‑end',
-        text: 'Applications Vue 3 et Nuxt en TypeScript, de l\'intégration aux fonctionnalités métier les plus complexes.',
-        footer: 'Vue 3 · Nuxt · TypeScript'
+        text: 'Applications Vue et Nuxt en TypeScript, de l\'intégration aux refontes d\'architecture, avec une exigence technique guidée par la sensibilité UX.',
+        footer: 'Vue · Nuxt · TypeScript'
     },
     {
         icon: 'tabler:components',
         title: 'Design systems',
-        text: 'Tokens, composants et documentation pour que vos équipes livrent plus vite, avec une interface cohérente.',
-        footer: 'Tokens · Composants · Docs'
+        text: 'Composants, documentation et accessibilité pour que vos équipes livrent plus vite, avec une interface cohérente.',
+        footer: 'Composants · Docs · Accessibilité'
     },
     {
         icon: 'tabler:refresh',
-        title: 'Migration & audit',
-        text: 'Migration Vue 2 vers Vue 3, montée de version Nuxt, audit de performance et de qualité de code.',
-        footer: 'Vue 2 → 3 · Nuxt · Perf'
+        title: 'Migration & refonte',
+        text: 'Migration Vue 2 vers Vue 3 (Composition API), refonte d\'architecture, workflow qualité : TypeScript, tests et CI.',
+        footer: 'Vue 2 → 3 · Tests · CI'
     }
 ];
 

@@ -17,7 +17,7 @@ const navLinks = useNavLinks();
         <hr class="border-line">
 
         <div class="flex flex-wrap items-center justify-between gap-4 font-mono max-lg:flex-col-reverse max-lg:items-start max-lg:gap-3 text-xs uppercase tracking-[0.04em] text-muted">
-            <p>© 2026 Front Factory — Entreprise individuelle · Nantes</p>
+            <p>© 2026 Front Factory — Entreprise individuelle · Saint&#8209;Sébastien&#8209;sur&#8209;Loire</p>
             <nav aria-label="Mentions légales et réseaux" class="flex flex-wrap gap-6">
                 <NuxtLink to="/mentions-legales" class="text-muted">
                     Mentions légales

@@ -64,7 +64,7 @@ async function submit() {
                     </div>
                     <div class="grid grid-cols-[160px_minmax(0,1fr)] items-center gap-4 border-t border-line py-[18px]">
                         <dt class="label-mono text-muted">Localisation</dt>
-                        <dd class="text-[17px] font-medium">Nantes, France</dd>
+                        <dd class="text-[17px] font-medium">Saint&#8209;Sébastien&#8209;sur&#8209;Loire · télétravail ou présentiel</dd>
                     </div>
                     <div class="grid grid-cols-[160px_minmax(0,1fr)] items-center gap-4 border-t border-line py-[18px]">
                         <dt class="label-mono text-muted">Réseaux</dt>
