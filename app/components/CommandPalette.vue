@@ -27,8 +27,10 @@ const pageIcons: Record<string, string> = {
     '/contact': 'tabler:mail'
 };
 
-const items: PaletteItem[] = [
-    ...site.nav.map(link => ({
+const navLinks = useNavLinks();
+
+const items = computed<PaletteItem[]>(() => [
+    ...navLinks.value.map(link => ({
         id: link.to,
         label: link.label,
         kind: 'Page' as const,
@@ -36,7 +38,7 @@ const items: PaletteItem[] = [
         to: link.to
     })),
     { id: 'copy-email', label: 'Copier l’adresse email', kind: 'Action', icon: 'tabler:copy' }
-];
+]);
 
 function normalize(value: string) {
     return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -45,7 +47,7 @@ function normalize(value: string) {
 const results = computed(() => {
     const search = normalize(query.value.trim());
 
-    return items.filter(item => normalize(item.label).includes(search));
+    return items.value.filter(item => normalize(item.label).includes(search));
 });
 
 const activeId = computed(() => results.value[activeIndex.value] ? optionId(activeIndex.value) : undefined);

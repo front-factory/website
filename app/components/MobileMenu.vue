@@ -2,6 +2,7 @@
 const open = defineModel<boolean>('open', { default: false });
 
 const { site } = useAppConfig();
+const navLinks = useNavLinks();
 const route = useRoute();
 const isActive = useNavActive();
 const dialog = useTemplateRef<HTMLDialogElement>('dialog');
@@ -62,7 +63,7 @@ onMounted(() => {
             <div class="mt-auto grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:items-end md:gap-12">
                 <nav aria-label="Navigation principale">
                     <ul class="flex flex-col gap-2">
-                        <li v-for="(link, index) in site.nav" :key="link.to">
+                        <li v-for="(link, index) in navLinks" :key="link.to">
                             <NuxtLink
                                 :to="link.to"
                                 :aria-current="isActive(link.to) ? 'page' : undefined"

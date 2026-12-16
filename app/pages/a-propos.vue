@@ -7,6 +7,8 @@ const description = 'Boris Damevin, développeur front‑end senior freelance à
 
 usePageSeo({ title: 'À propos', description });
 
+const hasProjects = useProjectsAvailable();
+
 const { data: experience } = await useAsyncData('experience', () => queryCollection('experience').first());
 </script>
 
@@ -31,7 +33,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                         </template>
                         Écrire un email
                     </BaseButton>
-                    <BaseButton to="/realisations" variant="outline" size="lg">
+                    <BaseButton v-if="hasProjects" to="/realisations"variant="outline" size="lg">
                         Voir les réalisations
                         <template #trailing>
                             <Icon name="tabler:arrow-right" size="20"/>

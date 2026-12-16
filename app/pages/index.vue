@@ -10,6 +10,7 @@ const { data: projects } = await useAsyncData('home-projects', () => queryCollec
     .where('featured', '=', true)
     .order('order', 'ASC')
     .all());
+const hasProjects = useProjectsAvailable();
 </script>
 
 <template>
@@ -42,6 +43,7 @@ const { data: projects } = await useAsyncData('home-projects', () => queryCollec
 
     <div class="container-site grid grid-cols-1 gap-4 pb-10 md:grid-cols-2 lg:grid-cols-4">
         <NuxtLink
+            v-if="hasProjects"
             to="/realisations"
             class="flex min-h-[168px] flex-col justify-between gap-4 rounded-card bg-inv p-6 text-white md:col-span-2"
         >
@@ -79,7 +81,7 @@ const { data: projects } = await useAsyncData('home-projects', () => queryCollec
         </ul>
     </section>
 
-    <section id="realisations" aria-labelledby="realisations-title" class="container-site flex flex-col gap-12 pt-[120px]">
+    <section v-if="projects?.length" id="realisations" aria-labelledby="realisations-title" class="container-site flex flex-col gap-12 pt-[120px]">
         <SectionHeader label="02 — Réalisations" title="Quelques projets récents" title-id="realisations-title">
             <template #intro>
                 {{ projectsIntro }}

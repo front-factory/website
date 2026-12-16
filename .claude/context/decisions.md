@@ -16,3 +16,4 @@
 - Theme = semantic CSS vars (bg, ink, accent, inv...) switched by a `dark` class on `<html>`; system preference by default, the header toggle forces a theme and stores it in localStorage `ff-theme`; inline head script avoids the flash.
 - Geist (600/700) replaces Bricolage Grotesque for headings (tracking scaled x0.9); the primary CTA follows the accent (`--cta-bg`), the orange is gone.
 - Header is `fixed` (page offset 102px, 92px <= 1024px), transparent at the top, `is-scrolled` look (glass bar) as soon as scrollY > 0.
+- Réalisations is data-driven: when the `projects` collection is empty, the home section, bento card, nav entries (header, footer, mobile menu, palette) and other `/realisations` buttons are hidden (`useNavLinks`, `useProjectsAvailable`).

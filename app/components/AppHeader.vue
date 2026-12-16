@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { site } = useAppConfig();
+const navLinks = useNavLinks();
 const { open: openPalette } = useCommandPalette();
 const isActive = useNavActive();
 const { toggle: toggleTheme } = useTheme();
@@ -31,7 +32,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                 class="hidden gap-1 rounded-pill border border-line bg-glass p-1.5 shadow-[0_10px_30px_rgba(11,18,32,0.08)] backdrop-blur-md lg:flex"
             >
                 <NuxtLink
-                    v-for="link in site.nav"
+                    v-for="link in navLinks"
                     :key="link.to"
                     :to="link.to"
                     :aria-current="isActive(link.to) ? 'page' : undefined"

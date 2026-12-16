@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { site } = useAppConfig();
+const navLinks = useNavLinks();
 </script>
 
 <template>
@@ -7,7 +8,7 @@ const { site } = useAppConfig();
         <div class="flex flex-wrap items-center justify-between gap-6">
             <AppLogo/>
             <nav aria-label="Navigation du pied de page" class="flex flex-wrap gap-8 text-[15px] font-medium">
-                <NuxtLink v-for="link in site.nav" :key="link.to" :to="link.to">
+                <NuxtLink v-for="link in navLinks" :key="link.to" :to="link.to">
                     {{ link.label }}
                 </NuxtLink>
             </nav>
