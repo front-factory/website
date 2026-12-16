@@ -30,6 +30,7 @@
         "@nuxt/image": "^2.2.1",
         "@nuxtjs/sitemap": "^8.6.1",
         "@tailwindcss/vite": "^4.3.5",
+        "@vercel/analytics": "^2.0.1",
         "nuxt": "^4.6.1",
         "nuxt-gtag": "^5.0.0",
         "tailwindcss": "^4.3.5",
