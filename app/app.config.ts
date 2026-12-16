@@ -9,8 +9,8 @@ export default defineAppConfig({
             { label: 'Contact', to: '/contact' }
         ],
         socials: [
-            { label: 'LinkedIn', url: '#linkedin' },
-            { label: 'GitHub', url: '#github' }
+            { label: 'LinkedIn', url: 'https://www.linkedin.com/in/borisdamevin' },
+            { label: 'GitHub', url: 'https://github.com/front-factory' }
         ]
     }
 });
