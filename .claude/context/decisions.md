@@ -4,3 +4,15 @@
 <!-- One line per decision: what + why. Newest at the bottom. -->
 <!-- To change a decision, edit it in place (git keeps the history). -->
 <!-- Keep this file under ~30 lines: move details and replaced decisions to decisions-archive.md. -->
+- Tailwind v4 (`@theme` tokens) replaces Sass: utility-first, no extra CSS toolchain.
+- Contact form = prefilled `mailto:`: the site is static, no backend to maintain.
+- Logo = PNG from the design canvas (`public/images/logo.png`) until the Figma SVG is provided.
+- Content lives in @nuxt/content; placeholders `[…]` stay in data (escaped `\[…\]` in Markdown) so the owner fills them without touching components.
+- `experimental.sqliteConnector: 'native'` for @nuxt/content: uses `node:sqlite` (Node >= 24), no native dependency.
+- `.vue` files are not linted yet: `@front-factory/eslint-config` has no Vue support, pending a decision on eslint-plugin-vue.
+- Mockup breakpoints map to Tailwind `md` = 721px and `lg` = 1025px (exact equivalent of the mockup's max-width 720/1024).
+- SEO is set per page via `usePageSeo` (title, OG, canonical from route + `SITE_URL`); `og:image` is the logo until a 1200x630 image exists.
+- The hero DevTools frame around "tiennent" is always visible on desktop (>= 1025px) and hidden below, per user decision (supersedes the hover-only brief).
+- Theme = semantic CSS vars (bg, ink, accent, inv...) switched by a `dark` class on `<html>`; system preference by default, the header toggle forces a theme and stores it in localStorage `ff-theme`; inline head script avoids the flash.
+- Geist (600/700) replaces Bricolage Grotesque for headings (tracking scaled x0.9); the primary CTA follows the accent (`--cta-bg`), the orange is gone.
+- Header is `fixed` (page offset 102px, 92px <= 1024px), transparent at the top, `is-scrolled` look (glass bar) as soon as scrollY > 0.
