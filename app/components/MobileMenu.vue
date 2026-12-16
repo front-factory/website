@@ -100,7 +100,7 @@ onMounted(() => {
                         <template #leading>
                             <Icon name="tabler:mail" size="18"/>
                         </template>
-                        Me contacter
+                        Écrire un email
                     </BaseButton>
                 </div>
             </div>

@@ -9,14 +9,12 @@ const nav = useTemplateRef<HTMLElement>('nav');
 const indicator = reactive({ left: 0, width: 0, visible: false });
 // Becomes true once the sliding indicator is measured: until then the active link paints its own background (SSR).
 const placed = ref(false);
-const hovered = ref(-1);
+// Link under the indicator: the active one (-1: none, indicator hidden).
 const activeIndex = computed(() => navLinks.value.findIndex(link => isActive(link.to)));
-// Link under the indicator: the hovered one, else the active one (-1: none, indicator hidden).
-const target = computed(() => hovered.value >= 0 ? hovered.value : activeIndex.value);
 
 function placeIndicator() {
     // The indicator is the last child of the nav, after the links.
-    const link = nav.value?.children[target.value] as HTMLElement | undefined;
+    const link = nav.value?.children[activeIndex.value] as HTMLElement | undefined;
 
     if (link && link.offsetWidth > 0) {
         indicator.left = link.offsetLeft;
@@ -33,7 +31,7 @@ function onScroll() {
     scrolled.value = window.scrollY > 0;
 }
 
-watch([target, () => navLinks.value.length], placeIndicator, { flush: 'post' });
+watch([activeIndex, () => navLinks.value.length], placeIndicator, { flush: 'post' });
 
 onMounted(() => {
     onScroll();
@@ -66,22 +64,20 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                 ref="nav"
                 aria-label="Navigation principale"
                 class="relative hidden gap-1 rounded-pill border border-line bg-glass p-1.5 shadow-[0_10px_30px_rgba(11,18,32,0.08)] backdrop-blur-md nav:flex"
-                @mouseleave="hovered = -1"
             >
                 <NuxtLink
                     v-for="(link, index) in navLinks"
                     :key="link.to"
                     :to="link.to"
                     :aria-current="isActive(link.to) ? 'page' : undefined"
-                    class="relative z-10 inline-flex min-h-10 items-center rounded-pill px-[18px] text-[15px] font-medium transition-colors duration-200"
-                    :class="placed ? (index === target ? 'text-sel-fg' : 'text-ink') : (isActive(link.to) ? 'bg-sel text-sel-fg' : 'text-ink')"
-                    @mouseenter="hovered = index"
+                    class="relative z-10 inline-flex min-h-10 items-center rounded-pill px-[18px] text-[15px] font-medium transition-[color,background-color] duration-200 motion-reduce:transition-none"
+                    :class="placed ? (index === activeIndex ? 'text-sel-fg' : 'text-ink hover:bg-line') : (isActive(link.to) ? 'bg-sel text-sel-fg' : 'text-ink hover:bg-line')"
                 >
                     {{ link.label }}
                 </NuxtLink>
                 <span
                     aria-hidden="true"
-                    class="pointer-events-none absolute top-1.5 h-10 rounded-pill bg-sel transition-[left,width,opacity] duration-[.35s,.35s,.2s] ease-[cubic-bezier(.2,.8,.2,1)]"
+                    class="pointer-events-none absolute top-1.5 h-10 rounded-pill bg-sel transition-[left,width,opacity] duration-[.35s,.35s,.2s] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
                     :class="indicator.visible ? 'opacity-100' : 'opacity-0'"
                     :style="{ left: `${ indicator.left }px`, width: `${ indicator.width }px` }"
                 />
