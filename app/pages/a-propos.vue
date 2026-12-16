@@ -1,0 +1,92 @@
+<script setup lang="ts">
+import { principles, stackGroups } from '~/data/about';
+
+const { site } = useAppConfig();
+
+const description = 'Boris Damevin, développeur front‑end senior freelance à Nantes : Vue, Nuxt, TypeScript, design systems et applications métier.';
+
+usePageSeo({ title: 'À propos', description });
+
+const { data: experience } = await useAsyncData('experience', () => queryCollection('experience').first());
+</script>
+
+<template>
+    <section class="container-site pt-[72px]">
+        <div class="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <div class="flex flex-col gap-6">
+                <span class="label-mono-lg text-muted">À propos</span>
+                <h1 class="font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
+                    Bonjour, je suis <span class="text-accent">Boris</span>.
+                </h1>
+                <p class="text-lg leading-[1.6] text-body">
+                    Développeur front&#8209;end senior depuis plus de 14 ans, je conçois et livre des interfaces web pour des équipes produit. Vue et Nuxt sont mon cœur de métier, TypeScript mon quotidien, et je travaille le front&#8209;end au sens large : design systems, performance, applications métier.
+                </p>
+                <p class="text-lg leading-[1.6] text-body">
+                    Basé à Nantes, j'interviens en freelance sous le nom Front Factory. [Une phrase plus personnelle : ce qui vous motive, votre façon de travailler.]
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <BaseButton :href="`mailto:${ site.email }`" size="lg">
+                        <template #leading>
+                            <Icon name="tabler:mail" size="20"/>
+                        </template>
+                        Écrire un email
+                    </BaseButton>
+                    <BaseButton to="/realisations" variant="outline" size="lg">
+                        Voir les réalisations
+                        <template #trailing>
+                            <Icon name="tabler:arrow-right" size="20"/>
+                        </template>
+                    </BaseButton>
+                </div>
+            </div>
+            <MediaSlot label="Portrait" class="aspect-[4/5] w-full rounded-block"/>
+        </div>
+    </section>
+
+    <section aria-labelledby="principes-title" class="container-site flex flex-col gap-12 pt-[120px]">
+        <div class="flex flex-col gap-4">
+            <span class="label-mono-lg text-muted">Ce qui me guide</span>
+            <h2 id="principes-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Ma façon de travailler</h2>
+        </div>
+        <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <li v-for="principle in principles" :key="principle.title" class="grid-odd-full">
+                <FeatureCard :icon="principle.icon" :title="principle.title" :text="principle.text"/>
+            </li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="stack-title" class="container-site flex flex-col gap-12 pt-[120px]">
+        <div class="flex flex-col gap-4">
+            <span class="label-mono-lg text-muted">Stack &amp; outils</span>
+            <h2 id="stack-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Mes outils au quotidien</h2>
+        </div>
+        <ul class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <li v-for="group in stackGroups" :key="group.label" class="grid-odd-full flex flex-col gap-4 border-t-2 border-ink pt-5">
+                <span class="label-mono text-muted">{{ group.label }}</span>
+                <ul class="flex flex-wrap gap-2">
+                    <li v-for="item in group.items" :key="item" class="rounded-pill bg-surface px-3 py-1.5 text-sm font-medium">{{ item }}</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <section v-if="experience?.items.length" aria-labelledby="parcours-title" class="container-site flex flex-col gap-8 pt-[120px]">
+        <div class="flex flex-col gap-4">
+            <span class="label-mono-lg text-muted">Parcours</span>
+            <h2 id="parcours-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Expérience</h2>
+        </div>
+        <ul class="border-b border-line">
+            <li
+                v-for="(item, index) in experience.items"
+                :key="index"
+                class="grid grid-cols-1 items-baseline gap-6 border-t border-line py-6 lg:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
+            >
+                <span class="label-mono text-muted">{{ item.years }}</span>
+                <span class="font-display text-[22px] font-semibold tracking-[-0.018em]">{{ item.role }}</span>
+                <span class="text-base leading-[1.6] text-muted">{{ item.company }}</span>
+            </li>
+        </ul>
+    </section>
+
+    <ContactBand label="Contact"/>
+</template>
