@@ -1,22 +1,119 @@
 <script setup lang="ts">
-import { SITE_NAME } from '~~/config';
+import { SITE_DESCRIPTION } from '~~/config';
+import { method, projectsIntro, services, stack } from '~/data/home';
+
+const { site } = useAppConfig();
+
+usePageSeo({ description: SITE_DESCRIPTION });
+
+const { data: projects } = await useAsyncData('home-projects', () => queryCollection('projects')
+    .where('featured', '=', true)
+    .order('order', 'ASC')
+    .all());
 </script>
 
 <template>
-    <div :class="$style['wrapper']">
-        <h1 :class="$style['logo']">
-            <picture>
-                <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)">
-                <source srcset="/logo.svg" media="(prefers-color-scheme: light)">
-
-                <img src="/logo.svg" width="500" height="132" :alt="SITE_NAME" fetchpriority="high">
-            </picture>
+    <section class="container-site flex flex-col gap-10 pb-14 pt-20">
+        <div class="flex flex-wrap items-center gap-4">
+            <AvailabilityBadge/>
+            <p class="label-mono-lg text-muted">Développeur front-end senior — Freelance — Nantes</p>
+        </div>
+        <h1 class="font-display text-[clamp(50px,7.2vw,104px)] font-bold leading-[0.98] tracking-[-0.036em]">
+            Des interfaces qui <HeroAccent>tiennent</HeroAccent> la route.
         </h1>
+        <div class="flex flex-wrap items-end justify-between gap-10 pt-3">
+            <p class="max-w-[560px] text-xl leading-[1.55] text-body">
+                Boris Damevin, 14 ans à construire des applications web. Vue et Nuxt au cœur, TypeScript partout, et le front-end au sens large : design systems, performance, interfaces métier exigeantes.
+            </p>
+            <div class="flex flex-col items-start gap-3">
+                <BaseButton :href="`mailto:${ site.email }`" size="lg">
+                    <template #leading>
+                        <Icon name="tabler:mail" size="20"/>
+                    </template>
+                    Écrire un email
+                    <template #trailing>
+                        <Icon name="tabler:arrow-right" size="20"/>
+                    </template>
+                </BaseButton>
+                <span class="font-mono text-[13px] text-muted">{{ site.email }}</span>
+            </div>
+        </div>
+    </section>
 
-        <a :class="$style['contact-link']" href="mailto:contact@frontfactory.dev">contactez-moi</a>
+    <div class="container-site grid grid-cols-1 gap-4 pb-10 md:grid-cols-2 lg:grid-cols-4">
+        <NuxtLink
+            to="/realisations"
+            class="flex min-h-[168px] flex-col justify-between gap-4 rounded-card bg-inv p-6 text-white md:col-span-2"
+        >
+            <span class="label-mono text-dark-label">Réalisations</span>
+            <span class="flex items-end justify-between gap-4">
+                <span class="font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.018em]">Applications métier, design systems, sites Nuxt</span>
+                <Icon name="tabler:arrow-up-right" size="28" class="shrink-0"/>
+            </span>
+        </NuxtLink>
+        <div class="flex min-h-[168px] flex-col justify-between gap-3 rounded-card bg-cyan p-6">
+            <span class="label-mono text-cyan-ink">Expérience</span>
+            <p class="flex items-baseline gap-2.5">
+                <span class="font-display text-[56px] font-bold leading-none tracking-[-0.036em]">14+</span>
+                <span class="text-[15px] text-navy">ans de front&#8209;end</span>
+            </p>
+        </div>
+        <div class="flex min-h-[168px] flex-col justify-between gap-3 rounded-card bg-surface p-6">
+            <span class="label-mono text-muted">Cœur de stack</span>
+            <ul class="flex flex-wrap gap-2">
+                <li v-for="item in stack" :key="item" class="rounded-pill bg-bg px-3 py-1.5 text-sm font-medium">{{ item }}</li>
+            </ul>
+        </div>
     </div>
-</template>
 
-<style module lang="scss">
-@use "../assets/sass/styles";
-</style>
+    <section id="offre" aria-labelledby="offre-title" class="container-site flex flex-col gap-12 pt-[120px]">
+        <SectionHeader label="01 — Offre" title="Ce que je fais pour vos équipes" title-id="offre-title">
+            <template #intro>
+                Une mission, un interlocuteur : je m'intègre à votre équipe produit, en régie ou au forfait.
+            </template>
+        </SectionHeader>
+        <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <li v-for="service in services" :key="service.title" class="grid-odd-full">
+                <FeatureCard :icon="service.icon" :title="service.title" :text="service.text" :footer="service.footer" home/>
+            </li>
+        </ul>
+    </section>
+
+    <section id="realisations" aria-labelledby="realisations-title" class="container-site flex flex-col gap-12 pt-[120px]">
+        <SectionHeader label="02 — Réalisations" title="Quelques projets récents" title-id="realisations-title">
+            <template #intro>
+                {{ projectsIntro }}
+            </template>
+        </SectionHeader>
+        <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <li v-for="project in projects" :key="project.path" class="grid-odd-full">
+                <ProjectCard
+                    :to="project.path"
+                    :type="project.type"
+                    :year="project.year"
+                    :title="project.title"
+                    :summary="project.summary"
+                    :image="project.cover"
+                />
+            </li>
+        </ul>
+    </section>
+
+    <ClientLogos/>
+
+    <section id="methode" aria-labelledby="methode-title" class="container-site flex flex-col gap-12 pt-[120px]">
+        <SectionHeader label="03 — Méthode" title="Quatre étapes, aucune surprise" title-id="methode-title"/>
+        <ol class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <li v-for="(step, index) in method" :key="step.title" class="flex flex-col gap-3 border-t-2 border-ink pt-5">
+                <span class="flex items-center gap-2.5 font-mono text-[13px] font-medium">
+                    <span class="size-2.5 bg-cyan" aria-hidden="true"/>
+                    {{ String(index + 1).padStart(2, '0') }}
+                </span>
+                <h3 class="font-display text-[22px] font-semibold tracking-[-0.018em]">{{ step.title }}</h3>
+                <p class="text-base leading-[1.6] text-body">{{ step.text }}</p>
+            </li>
+        </ol>
+    </section>
+
+    <ContactBand id="contact" label="04 — Contact"/>
+</template>
