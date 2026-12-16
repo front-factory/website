@@ -8,6 +8,7 @@ const description = 'Boris Damevin, développeur front‑end senior freelance à
 usePageSeo({ title: 'À propos', description });
 
 const hasProjects = useProjectsAvailable();
+const yearsOfExperience = useYearsOfExperience();
 
 const { data: experience } = await useAsyncData('experience', () => queryCollection('experience').first());
 </script>
@@ -21,7 +22,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                     Bonjour, je suis <span class="text-accent">Boris</span>.
                 </h1>
                 <p class="text-lg leading-[1.6] text-body">
-                    Développeur front&#8209;end senior depuis plus de 14 ans, je conçois et livre des interfaces web pour des équipes produit. Vue et Nuxt sont mon cœur de métier, TypeScript mon quotidien, et je travaille le front&#8209;end au sens large : design systems, performance, applications métier.
+                    Développeur front&#8209;end senior depuis plus de {{ yearsOfExperience }} ans, je conçois et livre des interfaces web pour des équipes produit. Vue et Nuxt sont mon cœur de métier, TypeScript mon quotidien, et je travaille le front&#8209;end au sens large : design systems, performance, applications métier.
                 </p>
                 <p class="text-lg leading-[1.6] text-body">
                     Basé à Nantes, j'interviens en freelance sous le nom Front Factory. [Une phrase plus personnelle : ce qui vous motive, votre façon de travailler.]

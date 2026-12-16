@@ -11,6 +11,7 @@ const { data: projects } = await useAsyncData('home-projects', () => queryCollec
     .order('order', 'ASC')
     .all());
 const hasProjects = useProjectsAvailable();
+const yearsOfExperience = useYearsOfExperience();
 </script>
 
 <template>
@@ -24,7 +25,7 @@ const hasProjects = useProjectsAvailable();
         </h1>
         <div class="flex flex-wrap items-end justify-between gap-10 pt-3">
             <p class="max-w-[560px] text-xl leading-[1.55] text-body">
-                Boris Damevin, 14 ans à construire des applications web. Vue et Nuxt au cœur, TypeScript partout, et le front-end au sens large : design systems, performance, interfaces métier exigeantes.
+                Boris Damevin, {{ yearsOfExperience }} ans à construire des applications web. Vue et Nuxt au cœur, TypeScript partout, et le front-end au sens large : design systems, performance, interfaces métier exigeantes.
             </p>
             <div class="flex flex-col items-start gap-3">
                 <BaseButton :href="`mailto:${ site.email }`" size="lg">
@@ -56,7 +57,7 @@ const hasProjects = useProjectsAvailable();
         <div class="flex min-h-[168px] flex-col justify-between gap-3 rounded-card bg-cyan p-6">
             <span class="label-mono text-cyan-ink">Expérience</span>
             <p class="flex items-baseline gap-2.5">
-                <span class="font-display text-[56px] font-bold leading-none tracking-[-0.036em]">14+</span>
+                <span class="font-display text-[56px] font-bold leading-none tracking-[-0.036em]">{{ yearsOfExperience }}+</span>
                 <span class="text-[15px] text-navy">ans de front&#8209;end</span>
             </p>
         </div>
