@@ -5,7 +5,7 @@
 <!-- To change a decision, edit it in place (git keeps the history). -->
 <!-- Keep this file under ~30 lines: move details and replaced decisions to decisions-archive.md. -->
 - Tailwind v4 (`@theme` tokens) replaces Sass: utility-first, no extra CSS toolchain.
-- Contact form = prefilled `mailto:`: the site is static, no backend to maintain.
+- Contact form posts to `server/api/contact.post.ts`, which sends through Resend (key in Vercel env vars); `mailto:` is kept as the error fallback.
 - Logo = SVG from the design (`public/images/logo.svg` light, `public/images/logo-dark.svg` dark); the PNG `public/images/logo.png` is kept only for `og:image` (social networks do not render SVG).
 - Content lives in @nuxt/content; placeholders `[…]` stay in data (escaped `\[…\]` in Markdown) so the owner fills them without touching components.
 - `experimental.sqliteConnector: 'native'` for @nuxt/content: uses `node:sqlite` (Node >= 24), no native dependency.

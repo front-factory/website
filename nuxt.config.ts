@@ -59,6 +59,12 @@ export default defineNuxtConfig({
         },
         fallbackToApi: false
     },
+    runtimeConfig: {
+        // Private keys, overridden by NUXT_RESEND_API_KEY, NUXT_CONTACT_FROM, NUXT_CONTACT_TO.
+        resendApiKey: '',
+        contactFrom: 'Front Factory <onboarding@resend.dev>',
+        contactTo: ''
+    },
     nitro: {
         prerender: {
             crawlLinks: true,

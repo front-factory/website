@@ -5,30 +5,31 @@ const description = 'Un projet front‑end en tête ? Écrivez‑moi : décrivez
 
 usePageSeo({ title: 'Contact', description });
 
-const projectTypes = ['Développement', 'Design system', 'Migration / audit', 'Autre'];
+const projectTypes = PROJECT_TYPES;
 
 const form = reactive({
     name: '',
     email: '',
     company: '',
     type: projectTypes[0] as string,
-    message: ''
+    message: '',
+    website: ''
 });
+
+const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle');
 
 const fieldClass = 'min-h-[52px] w-full rounded-field border border-line-strong bg-bg px-4 py-3 text-base text-ink';
 
-// No backend: the form opens a prefilled email in the visitor's mail client.
-function submit() {
-    const company = form.company ? ` (${ form.company })` : '';
-    const subject = `${ form.type } — ${ form.name }${ company }`;
-    const details = [
-        `Nom : ${ form.name }`,
-        `Email : ${ form.email }`,
-        ...form.company ? [`Entreprise : ${ form.company }`] : []
-    ];
-    const body = [form.message, '', ...details].join('\n');
+// Posts the form to the server API, which sends it through Resend; `website` is the honeypot field.
+async function submit() {
+    status.value = 'sending';
 
-    return navigateTo(`mailto:${ site.email }?subject=${ encodeURIComponent(subject) }&body=${ encodeURIComponent(body) }`, { external: true });
+    try {
+        await $fetch('/api/contact', { method: 'POST', body: form });
+        status.value = 'success';
+    } catch {
+        status.value = 'error';
+    }
 }
 </script>
 
@@ -74,7 +75,7 @@ function submit() {
                 </dl>
             </div>
 
-            <form class="grid grid-cols-1 gap-5 rounded-block bg-surface p-10 md:grid-cols-2" @submit.prevent="submit">
+            <form class="relative grid grid-cols-1 gap-5 rounded-block bg-surface p-10 md:grid-cols-2" @submit.prevent="submit">
                 <h2 class="mb-1 font-display text-[28px] font-semibold tracking-[-0.018em] md:col-span-2">Ou décrivez votre besoin ici</h2>
                 <div class="flex flex-col gap-2">
                     <label for="contact-name" class="text-sm font-semibold">Nom</label>
@@ -101,13 +102,24 @@ function submit() {
                     <label for="contact-message" class="text-sm font-semibold">Message</label>
                     <textarea id="contact-message" v-model="form.message" name="message" rows="6" required :class="[fieldClass, 'resize-y']"/>
                 </div>
-                <div class="md:col-span-2">
-                    <BaseButton type="submit" size="lg">
-                        Envoyer le message
+                <div class="absolute -left-[9999px] size-px overflow-hidden" aria-hidden="true">
+                    <label for="contact-website">Ne pas remplir</label>
+                    <input id="contact-website" v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="flex flex-col items-start gap-4 md:col-span-2">
+                    <BaseButton type="submit" size="lg" :disabled="status === 'sending'" class="disabled:cursor-wait disabled:opacity-60">
+                        {{ status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message' }}
                         <template #trailing>
                             <Icon name="tabler:arrow-right" size="20"/>
                         </template>
                     </BaseButton>
+                    <p v-if="status === 'success'" role="status" class="text-base font-medium">
+                        Merci, votre message est bien parti. Je reviens vers vous très vite.
+                    </p>
+                    <p v-else-if="status === 'error'" role="alert" class="text-base font-medium">
+                        L’envoi a échoué. Réessayez, ou écrivez-moi directement à
+                        <a :href="`mailto:${ site.email }`" class="underline">{{ site.email }}</a>.
+                    </p>
                 </div>
             </form>
         </div>
