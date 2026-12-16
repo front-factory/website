@@ -19,11 +19,11 @@ const { site } = useAppConfig();
                 <p class="text-lg leading-[1.6] text-dark-text">Décrivez votre contexte en quelques lignes, un email suffit pour démarrer.</p>
             </div>
             <div class="flex flex-col items-start gap-3">
-                <BaseButton :href="`mailto:${ site.email }`" size="xl" variant="inverse">
+                <BaseButton to="/contact" size="xl" variant="inverse">
                     <template #leading>
                         <Icon name="tabler:mail" size="20"/>
                     </template>
-                    Écrire un email
+                    Me contacter
                     <template #trailing>
                         <Icon name="tabler:arrow-right" size="20"/>
                     </template>

@@ -96,11 +96,11 @@ onMounted(() => {
                             </li>
                         </ul>
                     </div>
-                    <BaseButton :href="`mailto:${ site.email }`" variant="inverse" class="self-start">
+                    <BaseButton to="/contact" variant="inverse" class="self-start" @click="open = false">
                         <template #leading>
                             <Icon name="tabler:mail" size="18"/>
                         </template>
-                        Écrire un email
+                        Me contacter
                     </BaseButton>
                 </div>
             </div>

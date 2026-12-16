@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { principles, stackGroups } from '~/data/about';
 
-const { site } = useAppConfig();
-
 const description = 'Boris Damevin, développeur front‑end senior freelance à Nantes : Vue, Nuxt, TypeScript, design systems et applications métier.';
 
 usePageSeo({ title: 'À propos', description });
@@ -28,11 +26,11 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                     Basé à Nantes, j'interviens en freelance sous le nom Front Factory. [Une phrase plus personnelle : ce qui vous motive, votre façon de travailler.]
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <BaseButton :href="`mailto:${ site.email }`" size="lg">
+                    <BaseButton to="/contact" size="lg">
                         <template #leading>
                             <Icon name="tabler:mail" size="20"/>
                         </template>
-                        Écrire un email
+                        Me contacter
                     </BaseButton>
                     <BaseButton v-if="hasProjects" to="/realisations" variant="outline" size="lg">
                         Voir les réalisations

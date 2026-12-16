@@ -28,11 +28,11 @@ const yearsOfExperience = useYearsOfExperience();
                 Boris Damevin, {{ yearsOfExperience }} ans à construire des applications web. Vue et Nuxt au cœur, TypeScript partout, et le front-end au sens large : design systems, performance, interfaces métier exigeantes.
             </p>
             <div class="flex flex-col items-start gap-3">
-                <BaseButton :href="`mailto:${ site.email }`" size="lg">
+                <BaseButton to="/contact" size="lg">
                     <template #leading>
                         <Icon name="tabler:mail" size="20"/>
                     </template>
-                    Écrire un email
+                    Me contacter
                     <template #trailing>
                         <Icon name="tabler:arrow-right" size="20"/>
                     </template>

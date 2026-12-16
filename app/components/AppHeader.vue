@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const { site } = useAppConfig();
 const navLinks = useNavLinks();
 const isActive = useNavActive();
 const { toggle: toggleTheme } = useTheme();
@@ -53,11 +52,11 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                     <span class="hidden dark:flex"><Icon name="tabler:sun" size="18"/></span>
                 </button>
                 <div class="hidden lg:block">
-                    <BaseButton :href="`mailto:${ site.email }`">
+                    <BaseButton to="/contact">
                         <template #leading>
                             <Icon name="tabler:mail" size="18"/>
                         </template>
-                        Écrire un email
+                        Me contacter
                     </BaseButton>
                 </div>
                 <div class="lg:hidden">
