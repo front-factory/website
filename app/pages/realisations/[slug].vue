@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import { SHOW_PROJECTS } from '~~/config';
+
+if (!SHOW_PROJECTS) {
+    throw createError({ statusCode: 404, statusMessage: 'Page introuvable', fatal: true });
+}
+
 const route = useRoute();
 const path = `/realisations/${ route.params.slug }`;
 

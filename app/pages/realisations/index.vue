@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { categories, realisationsIntro } from '~/data/realisations';
 import type { CategoryValue } from '~/data/realisations';
+import { SHOW_PROJECTS } from '~~/config';
+
+if (!SHOW_PROJECTS) {
+    throw createError({ statusCode: 404, statusMessage: 'Page introuvable', fatal: true });
+}
 
 usePageSeo({ title: 'Réalisations', description: realisationsIntro });
 

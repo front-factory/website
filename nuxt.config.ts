@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite';
-import { SITE_URL, SITE_DESCRIPTION, SITE_TITLE } from './config';
+import { SHOW_PROJECTS, SITE_URL, SITE_DESCRIPTION, SITE_TITLE } from './config';
 
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
@@ -68,7 +68,8 @@ export default defineNuxtConfig({
     nitro: {
         prerender: {
             crawlLinks: true,
-            routes: ['/']
+            routes: ['/'],
+            ignore: SHOW_PROJECTS ? [] : ['/realisations']
         }
     },
     app: {
@@ -127,6 +128,9 @@ export default defineNuxtConfig({
     site: {
         url: `${ SITE_URL }`,
         name: `${ SITE_DESCRIPTION }`
+    },
+    sitemap: {
+        exclude: SHOW_PROJECTS ? [] : ['/realisations', '/realisations/**']
     },
     gtag: {
         id: 'G-3Z9X6PCKWD'
