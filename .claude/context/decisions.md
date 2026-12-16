@@ -6,7 +6,7 @@
 <!-- Keep this file under ~30 lines: move details and replaced decisions to decisions-archive.md. -->
 - Tailwind v4 (`@theme` tokens) replaces Sass: utility-first, no extra CSS toolchain.
 - Contact form = prefilled `mailto:`: the site is static, no backend to maintain.
-- Logo = PNG from the design canvas (`public/images/logo.png`) until the Figma SVG is provided.
+- Logo = SVG from the design (`public/images/logo.svg` light, `public/images/logo-dark.svg` dark); the PNG `public/images/logo.png` is kept only for `og:image` (social networks do not render SVG).
 - Content lives in @nuxt/content; placeholders `[…]` stay in data (escaped `\[…\]` in Markdown) so the owner fills them without touching components.
 - `experimental.sqliteConnector: 'native'` for @nuxt/content: uses `node:sqlite` (Node >= 24), no native dependency.
 - `.vue` files are not linted yet: `@front-factory/eslint-config` has no Vue support, pending a decision on eslint-plugin-vue.

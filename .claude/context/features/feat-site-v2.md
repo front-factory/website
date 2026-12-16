@@ -23,7 +23,7 @@ Build frontfactory.dev (Nuxt 4, Tailwind v4, static generation) from the Claude 
 
 ## Decisions and open questions
 
-- Tailwind v4 replaces Sass; contact form is a prefilled mailto; logo is the PNG from the mockup (`public/images/logo.png`).
+- Tailwind v4 replaces Sass; contact form is a prefilled mailto; logo is SVG (light/dark), PNG kept only for og:image.
 - @nuxt/content uses the native `node:sqlite` connector (`experimental.sqliteConnector: 'native'`), no better-sqlite3.
 - LinkedIn / GitHub URLs are placeholders (`#`) in `app/app.config.ts`, to be provided.
 - `@front-factory/eslint-config` has no Vue support: `.vue` files are not linted yet.

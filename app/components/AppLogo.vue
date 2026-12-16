@@ -6,19 +6,19 @@ defineProps<{
 
 <template>
     <NuxtLink to="/" class="block">
-        <NuxtImg
-            src="/images/logo.png"
+        <img
+            src="/images/logo.svg"
             alt="Front Factory"
-            :width="195"
+            :width="202"
             :height="40"
             :fetchpriority="priority ? 'high' : undefined"
             :loading="priority ? 'eager' : 'lazy'"
             class="block h-10 w-auto dark:hidden"
         />
-        <NuxtImg
-            src="/images/logo-dark.png"
+        <img
+            src="/images/logo-dark.svg"
             alt="Front Factory"
-            :width="195"
+            :width="202"
             :height="40"
             :loading="priority ? 'eager' : 'lazy'"
             class="hidden h-10 w-auto dark:block"
