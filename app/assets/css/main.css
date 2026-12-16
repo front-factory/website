@@ -154,13 +154,23 @@
     background-color: var(--tint);
 }
 
-/* 56px grid background (hero). */
+/* 56px grid background (hero), painted on a pseudo-element so its edge fade mask leaves the content untouched. */
 @utility bg-grid {
-    background-image:
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 56px 56px;
-    background-position: center top;
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+            linear-gradient(var(--grid) 1px, transparent 1px),
+            linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 56px 56px;
+        background-position: center top;
+        -webkit-mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 30%, transparent 100%);
+        mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 30%, transparent 100%);
+    }
 }
 
 @utility chip {
