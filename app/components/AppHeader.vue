@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const { site } = useAppConfig();
 const navLinks = useNavLinks();
-const { open: openPalette } = useCommandPalette();
 const isActive = useNavActive();
 const { toggle: toggleTheme } = useTheme();
 const menuOpen = ref(false);
@@ -52,15 +51,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                 >
                     <span class="flex dark:hidden"><Icon name="tabler:moon" size="18"/></span>
                     <span class="hidden dark:flex"><Icon name="tabler:sun" size="18"/></span>
-                </button>
-                <button
-                    type="button"
-                    aria-label="Rechercher"
-                    aria-haspopup="dialog"
-                    class="hidden size-11 cursor-pointer items-center justify-center rounded-pill border border-line bg-bg text-muted lg:inline-flex"
-                    @click="openPalette"
-                >
-                    <Icon name="tabler:search" size="18"/>
                 </button>
                 <div class="hidden lg:block">
                     <BaseButton :href="`mailto:${ site.email }`">
