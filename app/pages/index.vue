@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SHOW_PROJECTS, SITE_DESCRIPTION } from '~~/config';
-import { method, projectsIntro, services, stack } from '~/data/home';
+import { featuredTools, method, projectsIntro, services, stack } from '~/data/home';
 
 const { site } = useAppConfig();
 
@@ -118,8 +118,25 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
 
     <ClientLogos v-if="hasProjects"/>
 
+    <section id="outils" aria-labelledby="outils-title" class="container-site flex flex-col gap-12 pt-[120px]">
+        <SectionHeader :label="`${ sectionNumber(3) } — Outils`" title="Les outils que j'ai construits" title-id="outils-title">
+            <template #intro>
+                Nés de mes missions, publiés en open source. Je les utilise au quotidien sur les projets de mes clients.
+            </template>
+        </SectionHeader>
+        <ul class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <li v-for="tool in featuredTools" :key="tool.name" class="grid min-w-0 grid-rows-subgrid gap-y-5 [grid-row:span_4]">
+                <ToolCard :tool="tool"/>
+            </li>
+        </ul>
+        <NuxtLink to="/outils" class="inline-flex min-h-11 items-center gap-2 self-start text-base font-semibold text-accent underline underline-offset-4">
+            Voir tous les outils
+            <Icon name="tabler:arrow-right" size="18" aria-hidden="true"/>
+        </NuxtLink>
+    </section>
+
     <section id="methode" aria-labelledby="methode-title" class="container-site flex flex-col gap-12 pt-[120px]">
-        <SectionHeader :label="`${ sectionNumber(3) } — Méthode`" title="Quatre étapes, aucune" mark="surprise" title-id="methode-title"/>
+        <SectionHeader :label="`${ sectionNumber(4) } — Méthode`" title="Quatre étapes, aucune" mark="surprise" title-id="methode-title"/>
         <ol class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
             <li v-for="(step, index) in method" :key="step.title" class="flex flex-col gap-3 border-t-2 border-ink pt-5">
                 <span class="self-start rounded-[12px] bg-lime px-3 py-1.5 font-display text-[40px] font-bold leading-none tracking-[-0.04em] text-navy">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -129,5 +146,5 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
         </ol>
     </section>
 
-    <ContactBand id="contact" :label="`${ sectionNumber(4) } — Contact`"/>
+    <ContactBand id="contact" :label="`${ sectionNumber(5) } — Contact`"/>
 </template>

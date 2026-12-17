@@ -23,6 +23,7 @@ const copyAnnouncements = { copied: 'Adresse email copiée', failed: 'Copie impo
 const pageIcons: Record<string, string> = {
     '/': 'tabler:home',
     '/realisations': 'tabler:briefcase',
+    '/outils': 'tabler:tool',
     '/a-propos': 'tabler:user',
     '/contact': 'tabler:mail'
 };

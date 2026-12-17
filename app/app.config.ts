@@ -5,6 +5,7 @@ export default defineAppConfig({
         nav: [
             { label: 'Accueil', to: '/' },
             { label: 'Réalisations', to: '/realisations' },
+            { label: 'Outils', to: '/outils' },
             { label: 'À propos', to: '/a-propos' },
             { label: 'Contact', to: '/contact' }
         ],

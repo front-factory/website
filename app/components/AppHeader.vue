@@ -59,13 +59,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
         class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-200"
         :class="scrolled ? 'bg-glass-bar shadow-[0_1px_0_var(--line)] backdrop-blur-md' : ''"
     >
-        <div class="container-site grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-6 nav:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+        <div class="container-site grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-6 nav:grid-cols-[auto_minmax(0,1fr)_auto]">
             <AppLogo priority class="max-md:[&_img]:h-8"/>
 
             <nav
                 ref="nav"
                 aria-label="Navigation principale"
-                class="relative hidden gap-1 rounded-pill border border-line bg-glass p-1.5 shadow-[0_10px_30px_rgba(11,18,32,0.08)] backdrop-blur-md nav:flex"
+                class="relative hidden gap-1 justify-self-center rounded-pill border border-line bg-glass p-1.5 shadow-[0_10px_30px_rgba(11,18,32,0.08)] backdrop-blur-md nav:flex"
             >
                 <NuxtLink
                     v-for="(link, index) in navLinks"
