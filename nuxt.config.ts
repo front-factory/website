@@ -134,6 +134,9 @@ export default defineNuxtConfig({
         name: `${ SITE_NAME }`
     },
     sitemap: {
+        defaults: {
+            lastmod: new Date().toISOString()
+        },
         exclude: SHOW_PROJECTS ? [] : ['/realisations', '/realisations/**']
     },
     gtag: {

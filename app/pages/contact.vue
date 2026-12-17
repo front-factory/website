@@ -3,10 +3,10 @@ import { SHOW_AVAILABILITY, SITE_URL } from '~~/config';
 
 const { site } = useAppConfig();
 
-const description = 'Un projet front‑end en tête ? Écrivez‑moi : décrivez votre contexte, vos délais et vos attentes, je reviens vers vous personnellement.';
+const description = 'Un projet front-end en tête ? Écrivez-moi : décrivez votre contexte, vos délais et vos attentes, je reviens vers vous personnellement.';
 
 usePageSeo({
-    title: 'Contact',
+    title: 'Contact - développeur front-end à Nantes',
     description,
     breadcrumb: [{ name: 'Contact', path: '/contact' }]
 });

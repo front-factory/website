@@ -32,7 +32,7 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
             </h1>
             <div class="flex flex-wrap items-end justify-between gap-10 pt-3">
                 <p class="max-w-[560px] text-xl leading-[1.55] text-body">
-                    Boris Damevin, plus de {{ yearsOfExperience }} ans d'expérience front-end, dont plusieurs postes de lead technique. Vue et Nuxt au cœur, TypeScript partout, au service de refontes d'architecture, de Design Systems et de workflows de qualité.
+                    Boris Damevin, développeur front-end freelance à Nantes, plus de {{ yearsOfExperience }} ans d'expérience, dont plusieurs postes de lead technique. Vue et Nuxt au cœur, TypeScript partout, au service de refontes d'architecture, de Design Systems et de workflows de qualité.
                 </p>
                 <div class="flex flex-col items-start gap-3">
                     <BaseButton to="/contact" size="lg">

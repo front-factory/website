@@ -2,10 +2,10 @@
 import { principles, stackGroups } from '~/data/about';
 import { SHOW_PORTRAIT, SITE_URL } from '~~/config';
 
-const description = 'Boris Damevin, développeur front‑end senior freelance à Nantes : Vue, Nuxt, TypeScript, Design Systems et workflows de qualité.';
+const description = 'Boris Damevin, développeur front-end senior freelance à Nantes : Vue, Nuxt, TypeScript, Design Systems et workflows de qualité.';
 
 usePageSeo({
-    title: 'À propos',
+    title: 'À propos - développeur front-end freelance',
     description,
     breadcrumb: [{ name: 'À propos', path: '/a-propos' }]
 });
