@@ -21,3 +21,4 @@
 - Lime accent `--lime` (#C7F36B) is the same in light and dark; the mockup's sample texts are not imported (placeholders `[…]` stay).
 - The availability badge is hidden by the `SHOW_AVAILABILITY` flag in `config.ts` until the date is confirmed.
 - The À propos portrait is hidden by the `SHOW_PORTRAIT` flag in `config.ts` until the photo is ready.
+- Google Analytics is consent-gated (nuxt-gtag `initMode: 'manual'`, script added by `useConsent` after "Accepter"); choice in localStorage `ff-consent` with a 6-month expiry; Vercel Analytics stays ungated (cookieless).

@@ -63,9 +63,16 @@ Pour les exercer, écrivez à [contact@frontfactory.dev](mailto:contact@frontfac
 
 Si vous estimez, après m’avoir contacté, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL ([www.cnil.fr](https://www.cnil.fr), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07).
 
-<!-- Hidden until the cookie policy is written (consent banner decision pending). -->
-<!--
 ## Cookies
 
-\[À compléter selon les outils utilisés sur le site, par exemple la mesure d’audience.\]
--->
+**Google Analytics.**\
+Ce site utilise Google Analytics pour mesurer son audience (pages vues, provenance des visites). Il n’est chargé qu’avec votre accord, donné via le bandeau affiché à votre première visite. Il dépose les cookies `_ga` et `_ga_*`.
+
+**Vercel Analytics.**\
+Ce site utilise aussi Vercel Analytics, qui ne dépose aucun cookie et collecte des données anonymes.
+
+**Refuser ou retirer votre accord.**\
+Vous pouvez refuser dès le bandeau, ou modifier votre choix à tout moment avec le lien « Gérer les cookies » en bas de chaque page. Vous pouvez aussi supprimer ou bloquer les cookies dans les réglages de votre navigateur.
+
+**Durée de conservation.**\
+Votre choix est mémorisé dans votre navigateur pendant 6 mois au maximum, puis il vous est redemandé.

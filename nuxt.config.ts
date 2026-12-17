@@ -137,6 +137,8 @@ export default defineNuxtConfig({
         exclude: SHOW_PROJECTS ? [] : ['/realisations', '/realisations/**']
     },
     gtag: {
-        id: 'G-3Z9X6PCKWD'
+        id: 'G-3Z9X6PCKWD',
+        // The script is only added after consent (see useConsent).
+        initMode: 'manual'
     }
 });

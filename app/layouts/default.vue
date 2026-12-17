@@ -9,6 +9,7 @@
             <slot/>
         </main>
         <AppFooter/>
+        <ConsentBanner/>
         <!-- Search palette intentionally disabled for now (also disables Ctrl+K): <CommandPalette/> -->
     </div>
 </template>

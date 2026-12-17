@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { site } = useAppConfig();
 const navLinks = useNavLinks();
+const { reopen } = useConsent();
 </script>
 
 <template>
@@ -22,6 +23,9 @@ const navLinks = useNavLinks();
                 <NuxtLink to="/mentions-legales" class="text-muted">
                     Mentions légales
                 </NuxtLink>
+                <button type="button" class="cursor-pointer uppercase text-muted" @click="reopen">
+                    Gérer les cookies
+                </button>
                 <a
                     v-for="social in site.socials"
                     :key="social.label"
