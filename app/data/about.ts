@@ -15,7 +15,7 @@ export const principles: Principle[] = [
     {
         icon: 'tabler:code',
         title: 'Du code qui dure',
-        text: 'Lisible, typé et testé : un code que votre équipe peut reprendre et faire évoluer sans moi.'
+        text: 'Lisible, typé, testé et documenté: un code que votre équipe peut reprendre et faire évoluer sans moi.'
     },
     {
         icon: 'tabler:components',
@@ -30,8 +30,42 @@ export const principles: Principle[] = [
 ];
 
 export const stackGroups: StackGroup[] = [
-    { label: 'Cœur', items: ['Vue', 'Nuxt', 'TypeScript'] },
-    { label: 'Interface', items: ['Sass', 'Design System', 'Accessibilité'] },
-    { label: 'Qualité', items: ['Tests unitaires', 'Playwright', 'Cypress'] },
-    { label: 'Outillage', items: ['Vite', 'Docker', 'Figma', 'Vercel', 'Netlify', 'AWS', 'Supabase'] }
+    {
+        label: 'Cœur',
+        items: [
+            'Vue',
+            'Nuxt',
+            'TypeScript'
+        ]
+    },
+    {
+        label: 'Interface',
+        items: [
+            'Sass',
+            'Design System',
+            'Accessibilité'
+        ]
+    },
+    {
+        label: 'Qualité',
+        items: [
+            'Tests unitaires',
+            'Playwright',
+            'Cypress',
+            'CI'
+        ]
+    },
+    {
+        label: 'Outillage',
+        items: [
+            'Vite',
+            'Docker',
+            'Figma',
+            'Vercel',
+            'Netlify',
+            'AWS',
+            'Supabase',
+            'Claude'
+        ]
+    }
 ];
