@@ -1,9 +1,26 @@
 <script setup lang="ts">
+import { SHOW_AVAILABILITY, SITE_URL } from '~~/config';
+
 const { site } = useAppConfig();
 
 const description = 'Un projet front‑end en tête ? Écrivez‑moi : décrivez votre contexte, vos délais et vos attentes, je reviens vers vous personnellement.';
 
-usePageSeo({ title: 'Contact', description });
+usePageSeo({
+    title: 'Contact',
+    description,
+    breadcrumb: [{ name: 'Contact', path: '/contact' }]
+});
+
+useJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    url: `${ SITE_URL }/contact`,
+    name: 'Contact',
+    description,
+    inLanguage: 'fr-FR',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': SERVICE_ID }
+});
 
 const projectTypes = PROJECT_TYPES;
 
@@ -55,7 +72,7 @@ async function submit() {
                     </span>
                 </a>
                 <dl class="border-b border-line">
-                    <div class="grid grid-cols-[160px_minmax(0,1fr)] items-center gap-4 border-t border-line py-[18px]">
+                    <div v-if="SHOW_AVAILABILITY" class="grid grid-cols-[160px_minmax(0,1fr)] items-center gap-4 border-t border-line py-[18px]">
                         <dt class="label-mono text-muted">Disponibilité</dt>
                         <dd class="inline-flex items-center gap-2.5 text-[17px] font-medium">
                             <span class="size-2 rounded-full bg-accent" aria-hidden="true"/>
@@ -64,7 +81,7 @@ async function submit() {
                     </div>
                     <div class="grid grid-cols-[160px_minmax(0,1fr)] items-center gap-4 border-t border-line py-[18px]">
                         <dt class="label-mono text-muted">Localisation</dt>
-                        <dd class="text-[17px] font-medium">Saint&#8209;Sébastien&#8209;sur&#8209;Loire · télétravail ou présentiel</dd>
+                        <dd class="text-[17px] font-medium">Nantes · télétravail ou présentiel</dd>
                     </div>
                     <div class="grid grid-cols-[160px_minmax(0,1fr)] items-center gap-4 border-t border-line py-[18px]">
                         <dt class="label-mono text-muted">Réseaux</dt>

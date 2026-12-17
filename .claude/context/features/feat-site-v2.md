@@ -20,6 +20,8 @@ Build frontfactory.dev (Nuxt 4, Tailwind v4, static generation) from the Claude 
 - [x] 8. Record decisions in .claude/context/decisions.md
 - [x] 9. Design update, foundation: Geist, light/dark theme tokens + toggle, dark logo, fixed header
 - [x] 10. Design update, page content changes from the canvas (round 2: hover lift removed, see audit "Round 2")
+- [x] 11. Mockup resync 4: lime accent (`--lime`, `.ff-mark`, sticker, method pills, contact band) and "Nantes" everywhere (audit `2026-12-17-mockup-resync-4.md`)
+- [x] 12. Portrait hidden on À propos behind `SHOW_PORTRAIT` in `config.ts` (single-column intro until the photo is ready)
 
 ## Decisions and open questions
 

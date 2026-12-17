@@ -1,9 +1,25 @@
 <script setup lang="ts">
 import { principles, stackGroups } from '~/data/about';
+import { SHOW_PORTRAIT, SITE_URL } from '~~/config';
 
 const description = 'Boris Damevin, développeur front‑end senior freelance à Nantes : Vue, Nuxt, TypeScript, Design Systems et workflows de qualité.';
 
-usePageSeo({ title: 'À propos', description });
+usePageSeo({
+    title: 'À propos',
+    description,
+    breadcrumb: [{ name: 'À propos', path: '/a-propos' }]
+});
+
+useJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${ SITE_URL }/a-propos`,
+    name: 'À propos',
+    description,
+    inLanguage: 'fr-FR',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID }
+});
 
 const hasProjects = useProjectsAvailable();
 const yearsOfExperience = useYearsOfExperience();
@@ -13,8 +29,8 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 
 <template>
     <section class="container-site pt-[72px]">
-        <div class="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <div class="flex flex-col gap-6">
+        <div class="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)]" :class="{ 'md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]': SHOW_PORTRAIT }">
+            <div class="flex flex-col gap-6" :class="{ 'max-w-3xl': !SHOW_PORTRAIT }">
                 <span class="label-mono-lg text-accent">À propos</span>
                 <h1 class="font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
                     Bonjour, je suis <span class="text-accent">Boris</span>.
@@ -23,7 +39,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                     Développeur front&#8209;end senior depuis plus de {{ yearsOfExperience }} ans, dont plusieurs postes de lead technique, je conçois des interfaces fiables, performantes et évolutives. Vue et Nuxt sont mon cœur de métier, au service de refontes d'architecture, de Design Systems et de workflows de qualité, avec une exigence technique guidée par la sensibilité UX.
                 </p>
                 <p class="text-lg leading-[1.6] text-body">
-                    Basé à Saint&#8209;Sébastien&#8209;sur&#8209;Loire, près de Nantes, j'interviens en télétravail ou en présentiel, en freelance sous le nom Front Factory. J'accompagne mes clients du cadrage technique aux choix d'architecture, avec une vision stratégique et des recommandations structurantes sur tout le cycle projet.
+                    Basé à Nantes, j'interviens en télétravail ou en présentiel, en freelance sous le nom Front Factory. J'accompagne mes clients du cadrage technique aux choix d'architecture, avec une vision stratégique et des recommandations structurantes sur tout le cycle projet.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
                     <BaseButton to="/contact" size="lg">
@@ -40,7 +56,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                     </BaseButton>
                 </div>
             </div>
-            <MediaSlot label="Portrait" class="aspect-[4/5] w-full rounded-block"/>
+            <MediaSlot v-if="SHOW_PORTRAIT" label="Portrait" class="aspect-[4/5] w-full rounded-block"/>
         </div>
     </section>
 
