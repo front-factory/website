@@ -1,4 +1,6 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { PROJECT_TYPES } from '#shared/utils/contact';
+
+const EMAIL_PATTERN =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function text(value: unknown, max: number): string | null {
     if (typeof value !== 'string') {
