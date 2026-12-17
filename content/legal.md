@@ -1,13 +1,13 @@
 ---
 title: Mentions légales
-updated: "[date]"
+updated: "17 décembre 2026"
 ---
 
 ## Éditeur du site
 
 Front Factory — Boris Damevin, entrepreneur individuel (micro-entreprise).\
-Siège : \[Adresse\], Nantes.\
-SIRET : \[SIRET\].\
+Siège : 24 rue d’Armorique, 44230 Saint-Sébastien-sur-Loire.\
+SIRET : 989 468 806 00017.\
 Code APE : 6201Z (programmation informatique).\
 \[Mention TVA\].\
 Email : [contact@frontfactory.dev](mailto:contact@frontfactory.dev).
@@ -63,6 +63,9 @@ Pour les exercer, écrivez à [contact@frontfactory.dev](mailto:contact@frontfac
 
 Si vous estimez, après m’avoir contacté, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL ([www.cnil.fr](https://www.cnil.fr), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07).
 
+<!-- Hidden until the cookie policy is written (consent banner decision pending). -->
+<!--
 ## Cookies
 
 \[À compléter selon les outils utilisés sur le site, par exemple la mesure d’audience.\]
+-->
