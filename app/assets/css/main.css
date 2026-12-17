@@ -12,6 +12,7 @@
     --dash: #C9D0DD;
     --field: #7C869B;
     --accent: #0B7085;
+    --lime: #C7F36B;
     --accent-soft: #EAF7FA;
     --inv: #0B1220;
     --glass: rgba(255, 255, 255, 0.8);
@@ -59,6 +60,7 @@
     --color-line-strong: var(--dash);
     --color-field: var(--field);
     --color-accent: var(--accent);
+    --color-lime: var(--lime);
     --color-accent-soft: var(--accent-soft);
     --color-inv: var(--inv);
     --color-glass: var(--glass);
@@ -181,6 +183,39 @@
     padding: 4px 12px;
     font-size: 13px;
     color: var(--body);
+}
+
+/* Highlighted word of a section title: lime band in light, lime text in dark. */
+.ff-mark {
+    padding: 0 0.1em;
+    margin: 0 -0.1em;
+    background: linear-gradient(transparent 58%, var(--lime) 58%, var(--lime) 94%, transparent 94%) no-repeat 0 0 / 100% 100%;
+}
+
+:root.dark .ff-mark {
+    color: var(--lime);
+    background: none;
+}
+
+@supports (animation-timeline: view()) {
+    :root:not(.dark) .ff-mark {
+        animation: ff-mark linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 35%;
+    }
+
+    @keyframes ff-mark {
+        from {
+            background-size: 0% 100%;
+        }
+    }
+
+    /* The global 0.01ms rule does not neutralise a scroll-linked animation. */
+    @media (prefers-reduced-motion: reduce) {
+        :root:not(.dark) .ff-mark {
+            animation: none !important;
+        }
+    }
 }
 
 @layer base {

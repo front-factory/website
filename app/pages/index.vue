@@ -48,7 +48,7 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
                 </div>
             </div>
             <!-- Decorative stickers, desktop only. -->
-            <span aria-hidden="true" class="pointer-events-none absolute right-16 top-[88px] hidden rotate-[5deg] select-none rounded-[12px] bg-cyan px-4 py-2.5 font-mono text-sm font-medium text-navy lg:block">&lt;NuxtPage /&gt;</span>
+            <span aria-hidden="true" class="pointer-events-none absolute right-16 top-[88px] hidden rotate-[5deg] select-none rounded-[12px] bg-lime px-4 py-2.5 font-mono text-sm font-medium text-navy lg:block">&lt;NuxtPage /&gt;</span>
             <span aria-hidden="true" class="pointer-events-none absolute right-6 top-[158px] hidden -rotate-[4deg] select-none rounded-[12px] bg-inv px-4 py-2.5 font-mono text-sm font-medium text-white lg:block">TypeScript strict</span>
             <span aria-hidden="true" class="pointer-events-none absolute right-[150px] top-[236px] hidden rotate-[3deg] select-none rounded-[12px] border-[1.5px] border-ink bg-bg px-4 py-2.5 font-mono text-sm font-medium text-ink lg:block">a11y · AA</span>
         </section>
@@ -83,7 +83,7 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
 
     <div class="tint-band">
         <section id="offre" aria-labelledby="offre-title" class="container-site flex flex-col gap-12">
-            <SectionHeader label="01 — Offre" title="Ce que je fais pour vos équipes" title-id="offre-title">
+            <SectionHeader label="01 — Offre" title="Ce que je fais pour vos" mark="équipes" title-id="offre-title">
                 <template #intro>
                     Une mission, un interlocuteur : je m'intègre à votre équipe produit, en régie ou au forfait.
                 </template>
@@ -119,10 +119,10 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
     <ClientLogos v-if="hasProjects"/>
 
     <section id="methode" aria-labelledby="methode-title" class="container-site flex flex-col gap-12 pt-[120px]">
-        <SectionHeader :label="`${ sectionNumber(3) } — Méthode`" title="Quatre étapes, aucune surprise" title-id="methode-title"/>
+        <SectionHeader :label="`${ sectionNumber(3) } — Méthode`" title="Quatre étapes, aucune" mark="surprise" title-id="methode-title"/>
         <ol class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            <li v-for="(step, index) in method" :key="step.title" class="flex flex-col gap-3 border-t-2 border-accent pt-5">
-                <span class="font-display text-[56px] font-bold leading-none tracking-[-0.04em] text-accent">{{ String(index + 1).padStart(2, '0') }}</span>
+            <li v-for="(step, index) in method" :key="step.title" class="flex flex-col gap-3 border-t-2 border-ink pt-5">
+                <span class="self-start rounded-[12px] bg-lime px-3 py-1.5 font-display text-[40px] font-bold leading-none tracking-[-0.04em] text-navy">{{ String(index + 1).padStart(2, '0') }}</span>
                 <h3 class="font-display text-[22px] font-semibold tracking-[-0.018em]">{{ step.title }}</h3>
                 <p class="text-base leading-[1.6] text-body">{{ step.text }}</p>
             </li>

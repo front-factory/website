@@ -14,7 +14,7 @@ const { site } = useAppConfig();
             <div class="flex max-w-[640px] flex-col gap-5">
                 <span class="label-mono-lg text-dark-label">{{ label }}</span>
                 <h2 id="contact-band-title" class="font-display text-[clamp(36px,6vw,64px)] font-bold leading-none tracking-[-0.036em]">
-                    Un projet front&#8209;end en t&ecirc;te&nbsp;?
+                    Un projet front&#8209;end en <span class="text-lime">t&ecirc;te</span>&nbsp;?
                 </h2>
                 <p class="text-lg leading-[1.6] text-dark-text">Décrivez votre contexte en quelques lignes, un email suffit pour démarrer.</p>
             </div>
