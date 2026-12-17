@@ -7,7 +7,11 @@ if (!SHOW_PROJECTS) {
     throw createError({ statusCode: 404, statusMessage: 'Page introuvable', fatal: true });
 }
 
-usePageSeo({ title: 'Réalisations', description: realisationsIntro });
+usePageSeo({
+    title: 'Réalisations',
+    description: realisationsIntro,
+    breadcrumb: [{ name: 'Réalisations', path: '/realisations' }]
+});
 
 const route = useRoute();
 

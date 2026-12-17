@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite';
-import { SHOW_PROJECTS, SITE_URL, SITE_DESCRIPTION, SITE_TITLE } from './config';
+import { SHOW_PROJECTS, SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TITLE } from './config';
 
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
@@ -80,10 +80,6 @@ export default defineNuxtConfig({
             },
             meta: [
                 {
-                    name: 'charset',
-                    content: 'UTF-8'
-                },
-                {
                     name: 'description',
                     content: `${ SITE_DESCRIPTION }`
                 },
@@ -116,8 +112,16 @@ export default defineNuxtConfig({
             link: [
                 {
                     rel: 'icon',
-                    type: 'image/x-icon',
+                    type: 'image/png',
                     href: '/favicon.png'
+                },
+                {
+                    rel: 'apple-touch-icon',
+                    href: '/favicon.png'
+                },
+                {
+                    rel: 'manifest',
+                    href: '/site.webmanifest'
                 }
             ]
         }
@@ -127,7 +131,7 @@ export default defineNuxtConfig({
     ],
     site: {
         url: `${ SITE_URL }`,
-        name: `${ SITE_DESCRIPTION }`
+        name: `${ SITE_NAME }`
     },
     sitemap: {
         exclude: SHOW_PROJECTS ? [] : ['/realisations', '/realisations/**']

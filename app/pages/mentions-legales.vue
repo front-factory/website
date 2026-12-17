@@ -3,7 +3,11 @@ const { data: page } = await useAsyncData('legal', () => queryCollection('legal'
 
 const description = 'Mentions légales du site Front Factory : éditeur, hébergement, propriété intellectuelle et données personnelles.';
 
-usePageSeo({ title: 'Mentions légales', description });
+usePageSeo({
+    title: 'Mentions légales',
+    description,
+    breadcrumb: [{ name: 'Mentions légales', path: '/mentions-legales' }]
+});
 </script>
 
 <template>

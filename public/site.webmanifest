@@ -1,0 +1,16 @@
+{
+    "name": "Front Factory",
+    "short_name": "Front Factory",
+    "lang": "fr",
+    "start_url": "/",
+    "display": "browser",
+    "theme_color": "#FFFFFF",
+    "background_color": "#FFFFFF",
+    "icons": [
+        {
+            "src": "/favicon.png",
+            "sizes": "256x256",
+            "type": "image/png"
+        }
+    ]
+}

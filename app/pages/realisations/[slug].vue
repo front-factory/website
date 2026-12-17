@@ -28,7 +28,11 @@ if (!project.value) {
 usePageSeo({
     title: project.value.title,
     description: project.value.summary,
-    image: project.value.cover
+    image: project.value.cover,
+    breadcrumb: [
+        { name: 'Réalisations', path: '/realisations' },
+        { name: project.value.title, path }
+    ]
 });
 
 const meta = computed(() => project.value && [
