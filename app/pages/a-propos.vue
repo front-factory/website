@@ -29,17 +29,23 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
 
 <template>
     <section class="container-site pt-[72px]">
-        <div class="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)]" :class="{ 'md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]': SHOW_PORTRAIT }">
+        <div class="grid grid-cols-1 items-center gap-[clamp(32px,5vw,64px)]"
+             :class="{ 'md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]': SHOW_PORTRAIT }">
             <div class="flex flex-col gap-6" :class="{ 'max-w-3xl': !SHOW_PORTRAIT }">
                 <span class="label-mono-lg text-accent">À propos</span>
                 <h1 class="font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
                     Bonjour, je suis <span class="text-accent">Boris</span>.
                 </h1>
                 <p class="text-lg leading-[1.6] text-body">
-                    Développeur front&#8209;end senior depuis plus de {{ yearsOfExperience }} ans, dont plusieurs postes de lead technique, je conçois des interfaces fiables, performantes et évolutives. Vue et Nuxt sont mon cœur de métier, au service de refontes d'architecture, de Design Systems et de workflows de qualité, avec une exigence technique guidée par la sensibilité UX.
+                    Développeur front&#8209;end senior depuis plus de {{ yearsOfExperience }} ans, dont plusieurs postes
+                    de lead technique, je conçois des interfaces fiables, performantes et évolutives. Vue et Nuxt sont
+                    mon cœur de métier, au service de refontes d'architecture, de Design Systems et de workflows de
+                    qualité, avec une exigence technique guidée par la sensibilité UX.
                 </p>
                 <p class="text-lg leading-[1.6] text-body">
-                    Basé à Nantes, j'interviens en télétravail ou en présentiel, en freelance sous le nom Front Factory. J'accompagne mes clients du cadrage technique aux choix d'architecture, avec une vision stratégique et des recommandations structurantes sur tout le cycle projet.
+                    Basé à Nantes, j'interviens en télétravail ou en présentiel, en freelance sous le nom Front Factory.
+                    J'accompagne mes clients du cadrage technique aux choix d'architecture, avec une vision stratégique
+                    et des recommandations structurantes sur tout le cycle projet.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
                     <BaseButton to="/contact" size="lg">
@@ -64,7 +70,9 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
         <section aria-labelledby="principes-title" class="container-site flex flex-col gap-12">
             <div class="flex flex-col gap-4">
                 <span class="label-mono-lg text-accent">Ce qui me guide</span>
-                <h2 id="principes-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Ma façon de travailler</h2>
+                <h2 id="principes-title"
+                    class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Ma
+                    façon de travailler</h2>
             </div>
             <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <li v-for="principle in principles" :key="principle.title" class="grid-odd-full">
@@ -77,22 +85,30 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
     <section aria-labelledby="stack-title" class="container-site flex flex-col gap-12 pt-[120px]">
         <div class="flex flex-col gap-4">
             <span class="label-mono-lg text-accent">Stack &amp; outils</span>
-            <h2 id="stack-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Mes outils au quotidien</h2>
+            <h2 id="stack-title"
+                class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Mes outils
+                au quotidien</h2>
         </div>
         <ul class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            <li v-for="group in stackGroups" :key="group.label" class="grid-odd-full flex flex-col gap-4 border-t-2 border-ink pt-5">
+            <li v-for="group in stackGroups" :key="group.label"
+                class="grid-odd-full flex flex-col gap-4 border-t-2 border-ink pt-5">
                 <span class="label-mono text-muted">{{ group.label }}</span>
                 <ul class="flex flex-wrap gap-2">
-                    <li v-for="item in group.items" :key="item" class="rounded-pill bg-surface px-3 py-1.5 text-sm font-medium">{{ item }}</li>
+                    <li v-for="item in group.items" :key="item"
+                        class="rounded-pill bg-surface px-3 py-1.5 text-sm font-medium">{{ item }}
+                    </li>
                 </ul>
             </li>
         </ul>
     </section>
 
-    <section v-if="experience?.items.length" aria-labelledby="parcours-title" class="container-site flex flex-col gap-8 pt-[120px]">
+    <section v-if="experience?.items.length" aria-labelledby="parcours-title"
+             class="container-site flex flex-col gap-8 pt-[120px]">
         <div class="flex flex-col gap-4">
             <span class="label-mono-lg text-accent">Parcours</span>
-            <h2 id="parcours-title" class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">Expérience</h2>
+            <h2 id="parcours-title"
+                class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">
+                Expérience</h2>
         </div>
         <ul class="border-b border-line">
             <li
