@@ -53,7 +53,7 @@ const gallery = computed(() => [project.value?.gallery?.[0], project.value?.gall
                 <Icon name="tabler:arrow-left" size="18"/>
                 Toutes les réalisations
             </NuxtLink>
-            <span class="label-mono-lg text-muted">{{ project.type }} · {{ project.year }}</span>
+            <span class="label-mono-lg text-accent">{{ project.type }} · {{ project.year }}</span>
             <h1 class="max-w-[12em] font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
                 {{ project.title }}
             </h1>

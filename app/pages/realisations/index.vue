@@ -43,7 +43,7 @@ const filters = [{ value: null, label: 'Tous' }, ...categories];
 
 <template>
     <section class="container-site flex flex-col gap-6 pt-[72px]">
-        <span class="label-mono-lg text-muted">Réalisations</span>
+        <span class="label-mono-lg text-accent">Réalisations</span>
         <h1 class="max-w-[12em] font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
             Projets &amp; études de cas
         </h1>

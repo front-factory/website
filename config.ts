@@ -9,3 +9,5 @@ export const SHOW_PROJECTS = false;
 export const SHOW_AVAILABILITY = false;
 // Hides the portrait on À propos until the photo is ready.
 export const SHOW_PORTRAIT = false;
+// Hides the key figures band until the figures are real.
+export const SHOW_STATS = false;

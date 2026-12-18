@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { SHOW_PROJECTS, SITE_DESCRIPTION } from '~~/config';
-import { featuredTools, method, projectsIntro, services, stack } from '~/data/home';
+import { SHOW_PROJECTS, SHOW_STATS, SITE_DESCRIPTION } from '~~/config';
+import { featuredTools, method, projectsIntro, services, stack, stats } from '~/data/home';
 
 const { site } = useAppConfig();
 
@@ -15,6 +15,9 @@ const { data: projects } = await useAsyncData('home-projects', () => SHOW_PROJEC
     : Promise.resolve([]));
 const hasProjects = useProjectsAvailable();
 const yearsOfExperience = useYearsOfExperience();
+
+// Lime share (%) at the start and end of each Méthode step rule.
+const methodRule = [[15, 40], [40, 65], [65, 85], [85, 100]];
 
 // Section numbers after Réalisations (02) shift down by one while it is hidden.
 const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padStart(2, '0');
@@ -35,15 +38,17 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
                     Boris Damevin, développeur front-end freelance à Nantes, plus de {{ yearsOfExperience }} ans d'expérience, dont plusieurs postes de lead technique. Vue et Nuxt au cœur, TypeScript partout, au service de refontes d'architecture, de Design Systems et de workflows de qualité.
                 </p>
                 <div class="flex flex-col items-start gap-3">
-                    <BaseButton to="/contact" size="lg">
-                        <template #leading>
-                            <Icon name="tabler:mail" size="20"/>
-                        </template>
-                        Me contacter
-                        <template #trailing>
-                            <Icon name="tabler:arrow-right" size="20"/>
-                        </template>
-                    </BaseButton>
+                    <HeroInspector tag="a.cta">
+                        <BaseButton to="/contact" size="lg">
+                            <template #leading>
+                                <Icon name="tabler:mail" size="20"/>
+                            </template>
+                            Me contacter
+                            <template #trailing>
+                                <Icon name="tabler:arrow-right" size="20"/>
+                            </template>
+                        </BaseButton>
+                    </HeroInspector>
                     <span class="font-mono text-[13px] text-muted">{{ site.email }}</span>
                 </div>
             </div>
@@ -80,6 +85,19 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
             </ul>
         </div>
     </div>
+
+    <section v-if="SHOW_STATS" class="container-site pt-6" aria-label="Chiffres clés">
+        <ul class="grid grid-cols-2 gap-px bg-line py-px lg:grid-cols-4">
+            <li class="flex flex-col gap-2 bg-bg px-6 py-8 max-md:px-4 max-md:py-6">
+                <span class="font-display text-[64px] font-bold leading-none tracking-[-0.04em] max-md:text-[44px]">{{ yearsOfExperience }}+</span>
+                <span class="text-base text-body">ans de front&#8209;end</span>
+            </li>
+            <li v-for="stat in stats" :key="stat.label" class="flex flex-col gap-2 bg-bg px-6 py-8 max-md:px-4 max-md:py-6">
+                <span class="font-display text-[64px] font-bold leading-none tracking-[-0.04em] max-md:text-[44px]">{{ stat.value }}</span>
+                <span class="text-base text-body">{{ stat.label }}</span>
+            </li>
+        </ul>
+    </section>
 
     <div class="tint-band">
         <section id="offre" aria-labelledby="offre-title" class="container-site flex flex-col gap-12">
@@ -136,10 +154,15 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
     </section>
 
     <section id="methode" aria-labelledby="methode-title" class="container-site flex flex-col gap-12 pt-[120px]">
-        <SectionHeader :label="`${ sectionNumber(4) } — Méthode`" title="Quatre étapes, aucune" mark="surprise" title-id="methode-title"/>
+        <SectionHeader :label="`${ sectionNumber(4) } — Méthode`" title="Quatre étapes, aucune" mark="surprise" title-id="methode-title" centered/>
         <ol class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-            <li v-for="(step, index) in method" :key="step.title" class="flex flex-col gap-3 border-t-2 border-ink pt-5">
-                <span class="self-start rounded-[12px] bg-lime px-3 py-1.5 font-display text-[40px] font-bold leading-none tracking-[-0.04em] text-navy">{{ String(index + 1).padStart(2, '0') }}</span>
+            <li
+                v-for="(step, index) in method"
+                :key="step.title"
+                class="flex flex-col gap-3 pt-6"
+                :style="{ background: `linear-gradient(90deg, color-mix(in srgb, var(--lime) ${ methodRule[index]?.[0] }%, var(--line)), color-mix(in srgb, var(--lime) ${ methodRule[index]?.[1] }%, var(--line))) top / 100% 4px no-repeat` }"
+            >
+                <span class="font-display text-[56px] font-bold leading-none tracking-[-0.04em] text-ink">{{ String(index + 1).padStart(2, '0') }}</span>
                 <h3 class="font-display text-[22px] font-semibold tracking-[-0.018em]">{{ step.title }}</h3>
                 <p class="text-base leading-[1.6] text-body">{{ step.text }}</p>
             </li>

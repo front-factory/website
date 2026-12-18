@@ -25,6 +25,28 @@ export type Tool = {
 
 export const stack =['Vue', 'Nuxt', 'TypeScript', 'Sass'];
 
+export type Stat = {
+    value: string;
+    label: string;
+};
+
+// Key figures band. The first figure (years of experience) is computed in the page template.
+// Placeholders: figures to confirm.
+export const stats: Stat[] = [
+    {
+        value: '300+',
+        label: 'projets livrés'
+    },
+    {
+        value: '4',
+        label: 'design systems en production'
+    },
+    {
+        value: '98',
+        label: 'score Lighthouse moyen'
+    }
+];
+
 export const services: Service[] = [
     {
         icon: 'tabler:code',
