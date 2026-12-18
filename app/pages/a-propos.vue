@@ -23,8 +23,6 @@ useJsonLd({
 
 const hasProjects = useProjectsAvailable();
 const yearsOfExperience = useYearsOfExperience();
-
-const { data: experience } = await useAsyncData('experience', () => queryCollection('experience').first());
 </script>
 
 <template>
@@ -102,7 +100,7 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
         </ul>
     </section>
 
-    <section v-if="experience?.items.length" aria-labelledby="parcours-title"
+    <section aria-labelledby="parcours-title"
              class="container-site flex flex-col gap-8 pt-[120px]">
         <div class="flex flex-col gap-4">
             <span class="label-mono-lg text-accent">Parcours</span>
@@ -110,17 +108,9 @@ const { data: experience } = await useAsyncData('experience', () => queryCollect
                 class="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.05] tracking-[-0.032em]">
                 Expérience</h2>
         </div>
-        <ul class="border-b border-line">
-            <li
-                v-for="(item, index) in experience.items"
-                :key="index"
-                class="grid grid-cols-1 items-baseline gap-6 border-t border-line py-6 lg:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
-            >
-                <span class="label-mono text-muted">{{ item.years }}</span>
-                <span class="font-display text-[22px] font-semibold tracking-[-0.018em]">{{ item.role }}</span>
-                <span class="text-base leading-[1.6] text-muted">{{ item.company }}</span>
-            </li>
-        </ul>
+        <p class="max-w-3xl text-lg leading-[1.6] text-body">
+            {{ yearsOfExperience }} ans de front‑end, dont plusieurs postes de lead technique. J'ai piloté des refontes d'architecture, mis en place des Design Systems et livré pour des grands comptes. Vous profitez de ce recul dès le cadrage : des choix techniques posés, et un code que votre équipe reprend et fait évoluer.
+        </p>
     </section>
 
     <ContactBand label="Contact"/>

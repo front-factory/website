@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { toolCategories, tools } from '~/data/home';
+import { toolCategories, tools, toolsIntro } from '~/data/home';
 
 const selected = ref('Tous');
 const filtered = computed(() => selected.value === 'Tous' ? tools : tools.filter(tool => tool.category === selected.value));
@@ -15,10 +15,10 @@ usePageSeo({
     <section class="container-site flex flex-col gap-6 pt-[72px]">
         <span class="label-mono-lg text-accent">Outils</span>
         <h1 class="max-w-[12em] font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
-            Les outils que j'ai construits
+            Outils open source pour Vue, Nuxt et Sass
         </h1>
         <p class="max-w-[640px] text-lg leading-[1.6] text-body">
-            Nés de mes missions, publiés en open source. Je les utilise au quotidien sur les projets de mes clients, et ils sont libres pour les vôtres.
+            {{ toolsIntro }}
         </p>
         <div role="group" aria-label="Filtrer les outils" class="flex flex-wrap gap-2 pt-4">
             <button

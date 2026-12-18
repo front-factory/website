@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { SHOW_PROJECTS, SHOW_STATS, SITE_DESCRIPTION } from '~~/config';
-import { featuredTools, method, projectsIntro, services, stack, stats } from '~/data/home';
+import { featuredTools, method, projectsIntro, services, stack, stats, toolsIntro } from '~/data/home';
 
 const { site } = useAppConfig();
 
@@ -101,9 +101,9 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
 
     <div class="tint-band">
         <section id="offre" aria-labelledby="offre-title" class="container-site flex flex-col gap-12">
-            <SectionHeader label="01 — Offre" title="Ce que je fais pour vos" mark="équipes" title-id="offre-title">
+            <SectionHeader label="01 — Offre" title="Ce que j'apporte à vos" mark="équipes" title-id="offre-title">
                 <template #intro>
-                    Une mission, un interlocuteur : je m'intègre à votre équipe produit, en régie ou au forfait.
+                    Je m'intègre à votre équipe produit, en régie ou au forfait. L'objectif : un produit qui évolue vite et que vos équipes maîtrisent.
                 </template>
             </SectionHeader>
             <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -137,9 +137,9 @@ const sectionNumber = (n: number) => String(hasProjects.value ? n : n - 1).padSt
     <ClientLogos v-if="hasProjects"/>
 
     <section id="outils" aria-labelledby="outils-title" class="container-site flex flex-col gap-12 pt-[120px]">
-        <SectionHeader :label="`${ sectionNumber(3) } — Outils`" title="Les outils que j'ai construits" title-id="outils-title">
+        <SectionHeader :label="`${ sectionNumber(3) } — Outils`" title="Outils open source" title-id="outils-title">
             <template #intro>
-                Nés de mes missions, publiés en open source. Je les utilise au quotidien sur les projets de mes clients.
+                {{ toolsIntro }}
             </template>
         </SectionHeader>
         <ul class="grid grid-cols-1 gap-6 lg:grid-cols-2">

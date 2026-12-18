@@ -50,31 +50,34 @@ export const stats: Stat[] = [
 export const services: Service[] = [
     {
         icon: 'tabler:code',
-        title: 'Développement front‑end',
-        text: 'Applications Vue et Nuxt en TypeScript, de l\'intégration aux refontes d\'architecture, avec une exigence technique guidée par la sensibilité UX.',
+        title: 'Livrer plus vite, durablement',
+        text: 'Des fonctionnalités livrées à un rythme régulier, dans un code lisible et typé. Votre équipe le reprend facilement, et les nouveaux arrivants deviennent vite autonomes.',
         footer: 'Vue · Nuxt · TypeScript'
     },
     {
         icon: 'tabler:components',
-        title: 'Design systems',
-        text: 'Composants, documentation et accessibilité pour que vos équipes livrent plus vite, avec une interface cohérente.',
+        title: 'Une interface cohérente, à coût maîtrisé',
+        text: 'Un design system accélère chaque nouvel écran et réduit les retouches. Votre produit reste homogène et accessible, à mesure que l\'équipe grandit.',
         footer: 'Composants · Docs · Accessibilité'
     },
     {
         icon: 'tabler:refresh',
-        title: 'Migration & refonte',
-        text: 'Migration Vue 2 vers Vue 3 (Composition API), refonte d\'architecture, workflow qualité : TypeScript, tests et CI.',
+        title: 'Réduire la dette, en continu',
+        text: 'Je modernise votre base de code par étapes, en parallèle des livraisons. Le produit gagne en maintenabilité, et le recrutement devient plus simple.',
         footer: 'Vue 2 → 3 · Tests · CI'
     }
 ];
 
 export const projectsIntro = '[Une phrase d\'introduction sur vos réalisations.]';
 
+// Intro shared by the home Outils section and the /outils page.
+export const toolsIntro = 'En complément des standards de l\'écosystème, voici les outils open-source que j\'ai conçus en mission pour gagner en légèreté et en accessibilité.';
+
 export const tools: Tool[] = [
     {
         name: 'Charpente UI',
         subtitle: '@charpente-ui/vue · MIT',
-        text: 'Composants Vue 3 headless : v‑model, focus, états désactivé ou lecture seule et attributs d\'accessibilité déjà gérés, sans CSS imposé.',
+        text: 'Composants Vue 3 headless : v‑model, focus, états et accessibilité déjà gérés. Le CSS reste libre, votre design s\'applique directement et chaque écran gagne du temps.',
         command: 'npm i @charpente-ui/vue',
         tags: 'Vue 3 · Headless · TypeScript',
         github: 'https://github.com/charpente-ui/vue',
@@ -84,7 +87,7 @@ export const tools: Tool[] = [
     {
         name: 'Readmore',
         subtitle: '@frontfactory/readmore · MIT',
-        text: 'Plugin sans dépendance pour tronquer un texte à N lignes ou à une hauteur fixe, avec des points de suspension et un bouton « lire la suite / réduire » accessible.',
+        text: 'Plugin Vanilla JS, zéro dépendance, pour tronquer un texte à N lignes ou à une hauteur fixe. Bouton « lire la suite » accessible, bundle léger.',
         command: 'npm i @frontfactory/readmore',
         tags: 'Vanilla JS · Zéro dépendance · Accessible',
         github: 'https://github.com/front-factory/readmore',
@@ -94,7 +97,7 @@ export const tools: Tool[] = [
     {
         name: 'Thème VitePress',
         subtitle: '@frontfactory/vitepress-theme · MIT',
-        text: 'Un thème VitePress éditorial : filets fins, sections numérotées et métadonnées en police monospace.',
+        text: 'Thème éditorial sobre pour la documentation technique : filets fins, sections numérotées, métadonnées en police monospace. Une documentation lisible dès l\'installation.',
         command: 'npm i @frontfactory/vitepress-theme',
         tags: 'VitePress · Thème · Documentation',
         github: 'https://github.com/front-factory/vitepress-theme',
@@ -104,7 +107,7 @@ export const tools: Tool[] = [
     {
         name: 'Magnesium',
         subtitle: '@magnesium/theme · MIT',
-        text: 'Boîte à outils Sass pour gérer vos design tokens sous forme de propriétés CSS personnalisées : déclarez-les dans des maps Sass, émettez-les avec un préfixe et une portée, puis consommez-les.',
+        text: 'Boîte à outils Sass pour gérer les design tokens en propriétés CSS personnalisées. Vous les déclarez dans des maps Sass, les émettez avec préfixe et portée, puis les consommez : une seule source de vérité.',
         command: 'npm i @magnesium/theme',
         tags: 'Sass · Design tokens · CSS',
         github: 'https://github.com/magnesiumlabs/magnesium',
@@ -114,7 +117,7 @@ export const tools: Tool[] = [
     {
         name: 'UnSass',
         subtitle: 'github.com/unsass · MIT',
-        text: 'Une collection d\'outils Sass publiés en paquets séparés (rem, em, breakpoint, css, selector, grid) pour unifier la gestion des unités, des media queries et des sélecteurs.',
+        text: 'Paquets Sass modulaires, zéro dépendance : rem, em, breakpoint, css, selector, grid. Vous installez ce qui sert, et unités, media queries et sélecteurs restent homogènes.',
         command: 'npm i @unsass/rem @unsass/breakpoint',
         tags: 'Sass · Mixins · Fonctions',
         github: 'https://github.com/unsass',
