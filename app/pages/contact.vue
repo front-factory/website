@@ -24,7 +24,7 @@ useJsonLd({
 
 const projectTypes = PROJECT_TYPES;
 
-const form = reactive({
+const initialForm = () => ({
     name: '',
     email: '',
     company: '',
@@ -33,9 +33,11 @@ const form = reactive({
     website: ''
 });
 
+const form = reactive(initialForm());
+
 const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle');
 
-const fieldClass = 'min-h-[52px] w-full rounded-field border border-field bg-bg px-4 py-3 text-base text-ink';
+const fieldClass = 'min-h-[52px] w-full rounded-field border border-field bg-bg px-4 py-3 text-base text-ink disabled:opacity-60';
 
 // Posts the form to the server API, which sends it through Resend; `website` is the honeypot field.
 async function submit() {
@@ -43,6 +45,7 @@ async function submit() {
 
     try {
         await $fetch('/api/contact', { method: 'POST', body: form });
+        Object.assign(form, initialForm());
         status.value = 'success';
     } catch {
         status.value = 'error';
@@ -94,35 +97,37 @@ async function submit() {
 
             <form class="relative grid grid-cols-1 gap-5 rounded-block bg-surface p-10 md:grid-cols-2" @submit.prevent="submit">
                 <h2 class="mb-1 font-display text-[28px] font-semibold tracking-[-0.018em] md:col-span-2">Ou décrivez votre besoin ici</h2>
-                <div class="flex flex-col gap-2">
-                    <label for="contact-name" class="text-sm font-semibold">Nom</label>
-                    <input id="contact-name" v-model="form.name" type="text" name="name" autocomplete="name" required :class="fieldClass">
-                </div>
-                <div class="flex flex-col gap-2">
-                    <label for="contact-email" class="text-sm font-semibold">Email</label>
-                    <input id="contact-email" v-model="form.email" type="email" name="email" autocomplete="email" required :class="fieldClass">
-                </div>
-                <div class="flex flex-col gap-2 md:col-span-2">
-                    <label for="contact-company" class="text-sm font-semibold">Entreprise</label>
-                    <input id="contact-company" v-model="form.company" type="text" name="company" autocomplete="organization" :class="fieldClass">
-                </div>
-                <fieldset class="flex flex-col gap-2.5 md:col-span-2">
-                    <legend class="mb-2.5 text-sm font-semibold">Type de projet</legend>
-                    <div class="flex flex-wrap gap-2">
-                        <label v-for="type in projectTypes" :key="type" class="relative">
-                            <input v-model="form.type" type="radio" name="type" :value="type" class="peer absolute inset-0 size-full cursor-pointer opacity-0">
-                            <span class="inline-flex min-h-11 items-center rounded-pill border border-line-strong bg-bg px-4 text-[15px] font-medium text-ink peer-checked:border-sel peer-checked:bg-sel peer-checked:text-sel-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent">{{ type }}</span>
-                        </label>
+                <fieldset :disabled="status === 'sending'" class="contents">
+                    <div class="flex flex-col gap-2">
+                        <label for="contact-name" class="text-sm font-semibold">Nom</label>
+                        <input id="contact-name" v-model="form.name" type="text" name="name" autocomplete="name" required :class="fieldClass">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="contact-email" class="text-sm font-semibold">Email</label>
+                        <input id="contact-email" v-model="form.email" type="email" name="email" autocomplete="email" required :class="fieldClass">
+                    </div>
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label for="contact-company" class="text-sm font-semibold">Entreprise</label>
+                        <input id="contact-company" v-model="form.company" type="text" name="company" autocomplete="organization" :class="fieldClass">
+                    </div>
+                    <fieldset class="flex flex-col gap-2.5 md:col-span-2">
+                        <legend class="mb-2.5 text-sm font-semibold">Type de projet</legend>
+                        <div class="flex flex-wrap gap-2">
+                            <label v-for="type in projectTypes" :key="type" class="relative">
+                                <input v-model="form.type" type="radio" name="type" :value="type" class="peer absolute inset-0 size-full cursor-pointer opacity-0">
+                                <span class="inline-flex min-h-11 items-center rounded-pill border border-line-strong bg-bg px-4 text-[15px] font-medium text-ink peer-disabled:opacity-60 peer-checked:border-sel peer-checked:bg-sel peer-checked:text-sel-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent">{{ type }}</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label for="contact-message" class="text-sm font-semibold">Message</label>
+                        <textarea id="contact-message" v-model="form.message" name="message" rows="6" required :class="[fieldClass, 'resize-y']"/>
+                    </div>
+                    <div class="absolute -left-[9999px] size-px overflow-hidden" aria-hidden="true">
+                        <label for="contact-website">Ne pas remplir</label>
+                        <input id="contact-website" v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off">
                     </div>
                 </fieldset>
-                <div class="flex flex-col gap-2 md:col-span-2">
-                    <label for="contact-message" class="text-sm font-semibold">Message</label>
-                    <textarea id="contact-message" v-model="form.message" name="message" rows="6" required :class="[fieldClass, 'resize-y']"/>
-                </div>
-                <div class="absolute -left-[9999px] size-px overflow-hidden" aria-hidden="true">
-                    <label for="contact-website">Ne pas remplir</label>
-                    <input id="contact-website" v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off">
-                </div>
                 <div class="flex flex-col items-start gap-4 md:col-span-2">
                     <BaseButton type="submit" size="lg" :disabled="status === 'sending'" class="disabled:cursor-wait disabled:opacity-60">
                         {{ status === 'sending' ? 'Envoi en cours…' : 'Envoyer le message' }}
