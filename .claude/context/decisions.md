@@ -9,7 +9,7 @@
 - Logo = SVG from the design (`public/images/logo-dark.svg` dark, `public/images/logo.svg` light); the PNG `public/images/logo.png` is kept for the JSON-LD `logo` (social networks do not render SVG).
 - Content lives in @nuxt/content; placeholders `[…]` stay in data (escaped `\[…\]` in Markdown) so the owner fills them without touching components.
 - `experimental.sqliteConnector: 'native'` for @nuxt/content: uses `node:sqlite` (Node >= 24), no native dependency.
-- `.vue` files are not linted yet: `@front-factory/eslint-config` has no Vue support, pending a decision on eslint-plugin-vue.
+- `.vue` files are linted through `@front-factory/eslint-config` v4 (eslint-plugin-vue bundled, enabled automatically since `vue` is installed).
 - Mockup breakpoints map to Tailwind `md` = 721px and `lg` = 1025px (exact equivalent of the mockup's max-width 720/1024); the header collapses at max-width 1200 (`nav` = 1201px), page offset and container padding stay on `lg`.
 - SEO is set per page via `usePageSeo` (title, OG, Twitter, canonical from route + `SITE_URL`, optional breadcrumb); JSON-LD is injected with `useJsonLd` (global graph from `app.vue`); `og:image` is the static `public/images/og.png` (1200x630).
 - The hero DevTools frame around "tiennent" is always visible on desktop (>= 1025px) and hidden below, per user decision (supersedes the hover-only brief).

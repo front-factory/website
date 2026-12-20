@@ -3,9 +3,7 @@
 // ============================================================================================= //
 
 import { defineConfig } from 'eslint/config';
-import frontFactoryConfig from '@front-factory/eslint-config';
-import tseslint from 'typescript-eslint';
-
+import frontFactory from '@front-factory/eslint-config';
 
 export default defineConfig([
     {
@@ -18,39 +16,16 @@ export default defineConfig([
         ]
     },
     {
-        files: [
-            '**/*.js',
-            '**/*.mjs',
-            '**/*.cjs',
-            '**/*.ts',
-            '**/*.mts',
-            '**/*.cts'
+        extends: [
+            frontFactory({
+                env: 'browser'
+            })
         ],
-        ...frontFactoryConfig[0],
         languageOptions: {
-            ...frontFactoryConfig[0].languageOptions,
             globals: {
-                ...frontFactoryConfig[0].languageOptions?.globals,
+                // Nuxt config
                 defineNuxtConfig: 'readonly',
-                defineAppConfig: 'readonly'
-            }
-        }
-    },
-    {
-        files: [
-            '**/*.ts',
-            '**/*.mts',
-            '**/*.cts'
-        ],
-        languageOptions: {
-            parser: tseslint.parser,
-            globals: {
-                // Browser
-                window: 'readonly',
-                KeyboardEvent: 'readonly',
-                MediaQueryListEvent: 'readonly',
-                document: 'readonly',
-                localStorage: 'readonly',
+                defineAppConfig: 'readonly',
                 // Nuxt / Vue auto-imports
                 useState: 'readonly',
                 useRoute: 'readonly',
@@ -59,6 +34,17 @@ export default defineConfig([
                 onMounted: 'readonly',
                 onBeforeUnmount: 'readonly'
             }
+        }
+    },
+    {
+        // Nuxt imposes these file names (pages, layouts, error)
+        files: [
+            'app/pages/**/*.vue',
+            'app/layouts/**/*.vue',
+            'app/error.vue'
+        ],
+        rules: {
+            'vue/multi-word-component-names': 'off'
         }
     }
 ]);
