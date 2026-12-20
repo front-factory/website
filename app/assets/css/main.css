@@ -3,49 +3,51 @@
 /* Semantic colours switch with the `dark` class on <html> (see useTheme). */
 :root {
     color-scheme: light;
-    --bg: #FFFFFF;
-    --surface: #F2F4F8;
-    --ink: #0B1220;
-    --body: #2E3550;
-    --muted: #5E6478;
-    --line: #E3E7EF;
-    --dash: #C9D0DD;
-    --field: #7C869B;
-    --accent: #0B7085;
-    --lime: #C7F36B;
-    --accent-soft: #EAF7FA;
-    --inv: #0B1220;
-    --glass: rgba(255, 255, 255, 0.8);
-    --glass-bar: rgba(255, 255, 255, 0.85);
-    --cta-bg: #0E7C93;
-    --cta-fg: #FFFFFF;
-    --sel-bg: #0B1220;
-    --sel-fg: #FFFFFF;
-    --tint: #E8F6F9;
-    --grid: rgba(14, 124, 147, 0.07);
+
+    --bg: #fff;
+    --surface: #f2f4f8;
+    --ink: #0b1220;
+    --body: #2e3550;
+    --muted: #5e6478;
+    --line: #e3e7ef;
+    --dash: #c9d0dd;
+    --field: #7c869b;
+    --accent: #0b7085;
+    --lime: #c7f36b;
+    --accent-soft: #eaf7fa;
+    --inv: #0b1220;
+    --glass: rgb(255 255 255 / 0.8);
+    --glass-bar: rgb(255 255 255 / 0.85);
+    --cta-bg: #0e7c93;
+    --cta-fg: #fff;
+    --sel-bg: #0b1220;
+    --sel-fg: #fff;
+    --tint: #e8f6f9;
+    --grid: rgb(14 124 147 / 0.07);
 }
 
 :root.dark {
     color-scheme: dark;
-    --bg: #0B1220;
-    --surface: #141D30;
-    --ink: #F2F4F8;
-    --body: #C3CBD9;
-    --muted: #8F9AB0;
-    --line: #232E45;
-    --dash: #34405A;
-    --field: #6B7894;
-    --accent: #1BAFCB;
-    --accent-soft: rgba(27, 175, 203, 0.14);
-    --inv: #1A2540;
-    --glass: rgba(20, 29, 48, 0.8);
-    --glass-bar: rgba(11, 18, 32, 0.85);
-    --cta-bg: #1BAFCB;
-    --cta-fg: #0B1220;
-    --sel-bg: #F2F4F8;
-    --sel-fg: #0B1220;
-    --tint: #0F2236;
-    --grid: rgba(27, 175, 203, 0.08);
+
+    --bg: #0b1220;
+    --surface: #141d30;
+    --ink: #f2f4f8;
+    --body: #c3cbd9;
+    --muted: #8f9ab0;
+    --line: #232e45;
+    --dash: #34405a;
+    --field: #6b7894;
+    --accent: #1bafcb;
+    --accent-soft: rgb(27 175 203 / 0.14);
+    --inv: #1a2540;
+    --glass: rgb(20 29 48 / 0.8);
+    --glass-bar: rgb(11 18 32 / 0.85);
+    --cta-bg: #1bafcb;
+    --cta-fg: #0b1220;
+    --sel-bg: #f2f4f8;
+    --sel-fg: #0b1220;
+    --tint: #0f2236;
+    --grid: rgb(27 175 203 / 0.08);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -73,13 +75,12 @@
 
 @theme {
     /* Theme-independent colours (always on dark surfaces). */
-    --color-navy: #0B1220;
-    --color-cyan: #1BAFCB;
-    --color-dark-label: #9FB3C8;
-    --color-dark-text: #D0D7E2;
-    --color-cyan-ink: #0B3A44;
-    --color-dark-line: #2B3448;
-
+    --color-navy: #0b1220;
+    --color-cyan: #1bafcb;
+    --color-dark-label: #9fb3c8;
+    --color-dark-text: #d0d7e2;
+    --color-cyan-ink: #0b3a44;
+    --color-dark-line: #2b3448;
     --font-display: "Geist", sans-serif;
     --font-sans: "Inter", sans-serif;
     --font-mono: "JetBrains Mono", monospace;
@@ -87,21 +88,20 @@
     /* Mobile-first equivalents of the mockup's max-width 720 / 1024 queries. */
     --breakpoint-md: 721px;
     --breakpoint-lg: 1025px;
+
     /* The header collapses to the Menu button at max-width 1200 in the mockup. */
     --breakpoint-nav: 1201px;
-
     --radius-pill: 999px;
     --radius-field: 12px;
     --radius-media: 16px;
     --radius-card: 20px;
     --radius-block: 24px;
     --radius-band: 32px;
-
     --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
 
     @keyframes pulse-ring {
         0% {
-            box-shadow: 0 0 0 0 currentColor;
+            box-shadow: 0 0 0 0 currentcolor;
         }
 
         100% {
@@ -142,7 +142,8 @@
 
 /* Last odd child spans the full width between 721px and 1024px (two-column grids). */
 @utility grid-odd-full {
-    @media (min-width: 721px) and (max-width: 1024px) {
+    @media (width >= 721px) and (width <= 1024px) {
+        /* stylelint-disable-next-line nesting-selector-no-missing-scoping-root -- `&` is the utility itself in Tailwind v4 `@utility` */
         &:last-child:nth-child(odd) {
             grid-column: 1 / -1;
         }
@@ -160,8 +161,9 @@
 @utility bg-grid {
     position: relative;
 
+    /* stylelint-disable-next-line nesting-selector-no-missing-scoping-root -- `&` is the utility itself in Tailwind v4 `@utility` */
     &::before {
-        content: '';
+        content: "";
         position: absolute;
         inset: 0;
         pointer-events: none;
@@ -170,6 +172,7 @@
             linear-gradient(90deg, var(--grid) 1px, transparent 1px);
         background-size: 56px 56px;
         background-position: center top;
+        /* stylelint-disable-next-line property-no-vendor-prefix -- Safari still needs the prefix for mask-image */
         -webkit-mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 30%, transparent 100%);
         mask-image: radial-gradient(ellipse 60% 75% at 50% 45%, #000 30%, transparent 100%);
     }
@@ -213,6 +216,7 @@
     /* The global 0.01ms rule does not neutralise a scroll-linked animation. */
     @media (prefers-reduced-motion: reduce) {
         :root:not(.dark) .ff-mark {
+            /* stylelint-disable-next-line declaration-no-important -- reduced-motion must win over any animation */
             animation: none !important;
         }
     }
@@ -227,11 +231,12 @@
 
     html {
         scrollbar-gutter: stable;
+
         /* Fixed header height, so anchors do not land under it. */
         scroll-padding-top: 102px;
     }
 
-    @media (max-width: 1024px) {
+    @media (width <= 1024px) {
         html {
             scroll-padding-top: 92px;
         }
@@ -266,10 +271,12 @@
         *,
         *::before,
         *::after {
+            /* stylelint-disable declaration-no-important -- reduced-motion must win over any animation */
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
             scroll-behavior: auto !important;
+            /* stylelint-enable declaration-no-important */
         }
     }
 }
