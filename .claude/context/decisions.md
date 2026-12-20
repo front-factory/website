@@ -22,3 +22,4 @@
 - The availability badge is hidden by the `SHOW_AVAILABILITY` flag in `config.ts` until the date is confirmed.
 - The À propos portrait is hidden by the `SHOW_PORTRAIT` flag in `config.ts` until the photo is ready.
 - Google Analytics is consent-gated (nuxt-gtag `initMode: 'manual'`, script added by `useConsent` after "Accepter"); choice in localStorage `ff-consent` with a 6-month expiry; Vercel Analytics stays ungated (cookieless).
+- Stylelint with `@front-factory/stylelint-config` v3 lints CSS and Vue `<style>` (`npm run lint:css`, `lint:css:fix`): `scss/comment-no-loud` is off (`main.css` is plain CSS, `//` is invalid), Tailwind v4 at-rules pass through `scss/at-rule-no-unknown`, and `!important` in `prefers-reduced-motion`, `&` in `@utility` and `-webkit-mask-image` stay with scoped inline disables.
