@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { toolCategories, tools, toolsIntro } from '~/data/home';
+import {
+    toolCategories,
+    tools,
+    toolsIntro
+} from '~/data/home';
 
 const selected = ref('Tous');
 const filtered = computed(() => selected.value === 'Tous' ? tools : tools.filter(tool => tool.category === selected.value));
@@ -7,7 +11,12 @@ const filtered = computed(() => selected.value === 'Tous' ? tools : tools.filter
 usePageSeo({
     title: 'Outils open source pour Vue et Nuxt',
     description: 'Les outils open source de Front Factory : composants Vue 3 headless, plugin Readmore et thème VitePress.',
-    breadcrumb: [{ name: 'Outils', path: '/outils' }]
+    breadcrumb: [
+        {
+            name: 'Outils',
+            path: '/outils'
+        }
+    ]
 });
 </script>
 
@@ -20,7 +29,11 @@ usePageSeo({
         <p class="max-w-[640px] text-lg leading-[1.6] text-body">
             {{ toolsIntro }}
         </p>
-        <div role="group" aria-label="Filtrer les outils" class="flex flex-wrap gap-2 pt-4">
+        <div
+            role="group"
+            aria-label="Filtrer les outils"
+            class="flex flex-wrap gap-2 pt-4"
+        >
             <button
                 v-for="category in toolCategories"
                 :key="category"
@@ -35,13 +48,21 @@ usePageSeo({
         </div>
     </section>
 
-    <section id="outils" aria-label="Liste des outils" class="container-site pt-12">
+    <section
+        id="outils"
+        aria-label="Liste des outils"
+        class="container-site pt-12"
+    >
         <ul class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <li v-for="tool in filtered" :key="tool.name" class="grid min-w-0 grid-rows-subgrid gap-y-5 [grid-row:span_4]">
-                <ToolCard :tool="tool"/>
+            <li
+                v-for="tool in filtered"
+                :key="tool.name"
+                class="grid min-w-0 grid-rows-subgrid gap-y-5 [grid-row:span_4]"
+            >
+                <ToolCard :tool="tool" />
             </li>
         </ul>
     </section>
 
-    <ContactBand/>
+    <ContactBand />
 </template>

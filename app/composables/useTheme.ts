@@ -46,5 +46,7 @@ export function useTheme() {
         onBeforeUnmount(() => media.removeEventListener('change', onChange));
     });
 
-    return { toggle };
+    return {
+        toggle
+    };
 }

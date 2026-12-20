@@ -15,8 +15,14 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-    <div class="flex flex-wrap items-end justify-between gap-6" :class="{ 'justify-center': centered }">
-        <div class="flex flex-col gap-4" :class="{ 'items-center text-center': centered }">
+    <div
+        class="flex flex-wrap items-end justify-between gap-6"
+        :class="{ 'justify-center': centered }"
+    >
+        <div
+            class="flex flex-col gap-4"
+            :class="{ 'items-center text-center': centered }"
+        >
             <span class="label-mono-lg text-accent">{{ label }}</span>
             <component
                 :is="as"
@@ -24,11 +30,17 @@ withDefaults(defineProps<{
                 :class="centered ? 'max-w-[16em]' : 'max-w-[13em]'"
                 class="font-display text-[clamp(34px,4.5vw,52px)] font-bold leading-[1.02] tracking-[-0.032em]"
             >
-                {{ mark ? `${title} ` : title }}<span v-if="mark" class="ff-mark">{{ mark }}</span>
+                {{ mark ? `${title} ` : title }}<span
+                    v-if="mark"
+                    class="ff-mark"
+                >{{ mark }}</span>
             </component>
         </div>
-        <p v-if="$slots.intro" class="max-w-[420px] text-lg leading-[1.6] text-body">
-            <slot name="intro"/>
+        <p
+            v-if="$slots.intro"
+            class="max-w-[420px] text-lg leading-[1.6] text-body"
+        >
+            <slot name="intro" />
         </p>
     </div>
 </template>

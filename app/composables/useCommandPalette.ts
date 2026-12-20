@@ -9,7 +9,11 @@ export function useCommandPalette() {
         isOpen.value = false;
     }
 
-    return { isOpen, open, close };
+    return {
+        isOpen,
+        open,
+        close
+    };
 }
 
 // Registers the global Ctrl/Cmd+K shortcut. Call it once, client-side only (onMounted).

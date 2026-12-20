@@ -3,8 +3,17 @@ const { data: clients } = await useAsyncData('clients', () => queryCollection('c
 </script>
 
 <template>
-    <section v-if="clients?.items.length" aria-labelledby="clients-title" class="container-site flex flex-col items-center gap-7 pt-[104px]">
-        <h2 id="clients-title" class="label-mono-lg text-muted">Ils m'ont fait confiance</h2>
+    <section
+        v-if="clients?.items.length"
+        aria-labelledby="clients-title"
+        class="container-site flex flex-col items-center gap-7 pt-[104px]"
+    >
+        <h2
+            id="clients-title"
+            class="label-mono-lg text-muted"
+        >
+            Ils m'ont fait confiance
+        </h2>
         <ul class="grid w-full grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
             <li
                 v-for="(client, index) in clients.items"

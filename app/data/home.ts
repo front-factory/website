@@ -23,7 +23,12 @@ export type Tool = {
     category: string;
 };
 
-export const stack =['Vue', 'Nuxt', 'TypeScript', 'Sass'];
+export const stack = [
+    'Vue',
+    'Nuxt',
+    'TypeScript',
+    'Sass'
+];
 
 export type Stat = {
     value: string;
@@ -126,12 +131,18 @@ export const tools: Tool[] = [
     }
 ];
 
-export const toolCategories = ['Tous', 'Vue', 'JavaScript', 'Sass', 'VitePress'];
+export const toolCategories = [
+    'Tous',
+    'Vue',
+    'JavaScript',
+    'Sass',
+    'VitePress'
+];
 
 // The two tools shown on the home page; the full list lives on /outils.
 export const featuredTools = tools.slice(0, 2);
 
-export const method:MethodStep[] = [
+export const method: MethodStep[] = [
     {
         title: 'Échange',
         text: 'On cadre le besoin, le contexte technique et les délais, par email ou en visio.'

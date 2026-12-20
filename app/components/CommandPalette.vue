@@ -9,16 +9,25 @@ type PaletteItem = {
 
 const { site } = useAppConfig();
 const { isOpen, close } = useCommandPalette();
+
 useCommandPaletteShortcut();
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog');
 const query = ref('');
 const activeIndex = ref(0);
 const copyStatus = ref<'copied' | 'failed' | null>(null);
+
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
-const copyLabels = { copied: 'Copié', failed: 'Copie impossible' };
-const copyAnnouncements = { copied: 'Adresse email copiée', failed: 'Copie impossible' };
+const copyLabels = {
+    copied: 'Copié',
+    failed: 'Copie impossible'
+};
+
+const copyAnnouncements = {
+    copied: 'Adresse email copiée',
+    failed: 'Copie impossible'
+};
 
 const pageIcons: Record<string, string> = {
     '/': 'tabler:home',
@@ -38,7 +47,12 @@ const items = computed<PaletteItem[]>(() => [
         icon: pageIcons[link.to] ?? 'tabler:home',
         to: link.to
     })),
-    { id: 'copy-email', label: 'Copier l’adresse email', kind: 'Action', icon: 'tabler:copy' }
+    {
+        id: 'copy-email',
+        label: 'Copier l’adresse email',
+        kind: 'Action',
+        icon: 'tabler:copy'
+    }
 ]);
 
 function normalize(value: string) {
@@ -54,7 +68,7 @@ const results = computed(() => {
 const activeId = computed(() => results.value[activeIndex.value] ? optionId(activeIndex.value) : undefined);
 
 function optionId(index: number) {
-    return `command-palette-option-${ index }`;
+    return `command-palette-option-${index}`;
 }
 
 watch(query, () => {
@@ -97,6 +111,7 @@ async function run(item: PaletteItem | undefined) {
     }
 
     clearTimeout(copyTimer);
+
     copyTimer = setTimeout(() => {
         const copied = copyStatus.value === 'copied';
 
@@ -143,7 +158,10 @@ onBeforeUnmount(() => clearTimeout(copyTimer));
     >
         <div class="mx-auto mt-[92px] w-[min(560px,calc(100%-32px))] overflow-hidden rounded-card bg-bg shadow-[0_24px_60px_rgba(11,18,32,0.25)]">
             <div class="flex items-center gap-3 border-b border-line px-5 py-[18px] text-muted">
-                <Icon name="tabler:search" size="20"/>
+                <Icon
+                    name="tabler:search"
+                    size="20"
+                />
                 <input
                     v-model="query"
                     type="text"
@@ -161,7 +179,12 @@ onBeforeUnmount(() => clearTimeout(copyTimer));
                 >
             </div>
 
-            <ul id="command-palette-list" role="listbox" aria-label="Résultats" class="max-h-[min(60vh,360px)] overflow-y-auto p-2">
+            <ul
+                id="command-palette-list"
+                role="listbox"
+                aria-label="Résultats"
+                class="max-h-[min(60vh,360px)] overflow-y-auto p-2"
+            >
                 <li
                     v-for="(item, index) in results"
                     :id="optionId(index)"
@@ -173,16 +196,30 @@ onBeforeUnmount(() => clearTimeout(copyTimer));
                     @click="run(item)"
                     @mousemove="activeIndex = index"
                 >
-                    <Icon :name="item.icon" size="18" :class="index === activeIndex ? 'text-accent' : 'text-muted'"/>
+                    <Icon
+                        :name="item.icon"
+                        size="18"
+                        :class="index === activeIndex ? 'text-accent' : 'text-muted'"
+                    />
                     <span class="flex-1 text-[15px] font-medium">{{ item.label }}</span>
                     <span class="font-mono text-[11px] uppercase tracking-[0.04em] text-muted">
                         {{ !item.to && copyStatus ? copyLabels[copyStatus] : item.kind }}
                     </span>
                 </li>
             </ul>
-            <p v-if="!results.length" class="px-5 pb-6 pt-4 text-[15px] text-muted">Aucun résultat.</p>
+            <p
+                v-if="!results.length"
+                class="px-5 pb-6 pt-4 text-[15px] text-muted"
+            >
+                Aucun résultat.
+            </p>
 
-            <p class="sr-only" aria-live="polite">{{ copyStatus ? copyAnnouncements[copyStatus] : '' }}</p>
+            <p
+                class="sr-only"
+                aria-live="polite"
+            >
+                {{ copyStatus ? copyAnnouncements[copyStatus] : '' }}
+            </p>
         </div>
     </dialog>
 </template>

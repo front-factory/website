@@ -6,17 +6,29 @@ const description = 'Mentions légales du site Front Factory : éditeur, héberg
 usePageSeo({
     title: 'Mentions légales',
     description,
-    breadcrumb: [{ name: 'Mentions légales', path: '/mentions-legales' }]
+    breadcrumb: [
+        {
+            name: 'Mentions légales',
+            path: '/mentions-legales'
+        }
+    ]
 });
 </script>
 
 <template>
-    <section v-if="page" class="container-site pt-[72px]">
+    <section
+        v-if="page"
+        class="container-site pt-[72px]"
+    >
         <div class="flex max-w-[760px] flex-col gap-10">
             <header class="flex flex-col gap-5">
                 <span class="label-mono-lg text-accent">Informations légales</span>
-                <h1 class="font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">Mentions légales</h1>
-                <p class="text-base leading-[1.6] text-muted">Dernière mise à jour : {{ page.updated }}</p>
+                <h1 class="font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
+                    Mentions légales
+                </h1>
+                <p class="text-base leading-[1.6] text-muted">
+                    Dernière mise à jour : {{ page.updated }}
+                </p>
             </header>
             <ContentRenderer
                 :value="page"

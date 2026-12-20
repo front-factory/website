@@ -1,4 +1,8 @@
-import { SITE_NAME, SITE_TITLE, SITE_URL } from '~~/config';
+import {
+    SITE_NAME,
+    SITE_TITLE,
+    SITE_URL
+} from '~~/config';
 
 interface BreadcrumbItem {
     name: string;
@@ -19,13 +23,13 @@ interface PageSeo {
 // Per-page SEO: title, description, Open Graph, Twitter card, canonical URL and breadcrumb.
 export function usePageSeo({ title, description, image, breadcrumb, noindex }: PageSeo) {
     const route = useRoute();
-    const fullTitle = title ? `${ title } | ${ SITE_NAME }` : SITE_TITLE;
+    const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_TITLE;
     const path = route.path === '/' ? '/' : route.path.replace(/\/$/, '');
-    const url = `${ SITE_URL }${ path }`;
-    const defaultImage = `${ SITE_URL }/images/og.png`;
-    const imageUrl = image ? (image.startsWith('/') ? `${ SITE_URL }${ image }` : image) : defaultImage;
+    const url = `${SITE_URL}${path}`;
+    const defaultImage = `${SITE_URL}/images/og.png`;
+    const imageUrl = image ? (image.startsWith('/') ? `${SITE_URL}${image}` : image) : defaultImage;
     const isDefaultImage = imageUrl === defaultImage;
-    const imageAlt = `${ SITE_NAME } - Développeur front-end senior freelance`;
+    const imageAlt = `${SITE_NAME} - Développeur front-end senior freelance`;
 
     useSeoMeta({
         title: fullTitle,
@@ -49,18 +53,29 @@ export function usePageSeo({ title, description, image, breadcrumb, noindex }: P
     });
 
     useHead({
-        link: [{ rel: 'canonical', href: url }]
+        link: [
+            {
+                rel: 'canonical',
+                href: url
+            }
+        ]
     });
 
     if (breadcrumb?.length) {
         useJsonLd({
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
-            itemListElement: [{ name: 'Accueil', path: '/' }, ...breadcrumb].map((item, index) => ({
+            'itemListElement': [
+                {
+                    name: 'Accueil',
+                    path: '/'
+                },
+                ...breadcrumb
+            ].map((item, index) => ({
                 '@type': 'ListItem',
-                position: index + 1,
-                name: item.name,
-                item: `${ SITE_URL }${ item.path === '/' ? '' : item.path }`
+                'position': index + 1,
+                'name': item.name,
+                'item': `${SITE_URL}${item.path === '/' ? '' : item.path}`
             }))
         });
     }

@@ -4,13 +4,22 @@ import type { CategoryValue } from '~/data/realisations';
 import { SHOW_PROJECTS } from '~~/config';
 
 if (!SHOW_PROJECTS) {
-    throw createError({ statusCode: 404, statusMessage: 'Page introuvable', fatal: true });
+    throw createError({
+        statusCode: 404,
+        statusMessage: 'Page introuvable',
+        fatal: true
+    });
 }
 
 usePageSeo({
     title: 'Réalisations',
     description: realisationsIntro,
-    breadcrumb: [{ name: 'Réalisations', path: '/realisations' }]
+    breadcrumb: [
+        {
+            name: 'Réalisations',
+            path: '/realisations'
+        }
+    ]
 });
 
 const route = useRoute();
@@ -22,6 +31,7 @@ const { data: projects } = await useAsyncData('projects', () => queryCollection(
 // The query string only exists at runtime on a static site: read it after mount so the
 // first client render matches the prerendered HTML.
 const mounted = ref(false);
+
 onMounted(() => {
     mounted.value = true;
 });
@@ -35,10 +45,24 @@ const selected = computed<CategoryValue | null>(() => {
 const filtered = computed(() => (projects.value ?? []).filter(project => !selected.value || project.category === selected.value));
 
 function select(value: CategoryValue | null) {
-    navigateTo({ query: value ? { categorie: value } : {} }, { replace: true });
+    navigateTo({
+        query: value
+            ? {
+                categorie: value
+            }
+            : {}
+    }, {
+        replace: true
+    });
 }
 
-const filters = [{ value: null, label: 'Tous' }, ...categories];
+const filters = [
+    {
+        value: null,
+        label: 'Tous'
+    },
+    ...categories
+];
 </script>
 
 <template>
@@ -47,8 +71,14 @@ const filters = [{ value: null, label: 'Tous' }, ...categories];
         <h1 class="max-w-[12em] font-display text-[clamp(44px,6vw,80px)] font-bold leading-none tracking-[-0.036em]">
             Projets &amp; études de cas
         </h1>
-        <p class="max-w-[640px] text-lg leading-[1.6] text-body">{{ realisationsIntro }}</p>
-        <div role="group" aria-label="Filtrer les projets" class="flex flex-wrap gap-2 pt-4">
+        <p class="max-w-[640px] text-lg leading-[1.6] text-body">
+            {{ realisationsIntro }}
+        </p>
+        <div
+            role="group"
+            aria-label="Filtrer les projets"
+            class="flex flex-wrap gap-2 pt-4"
+        >
             <button
                 v-for="filter in filters"
                 :key="filter.label"
@@ -63,9 +93,15 @@ const filters = [{ value: null, label: 'Tous' }, ...categories];
         </div>
     </section>
 
-    <section aria-label="Liste des projets" class="container-site pt-12">
+    <section
+        aria-label="Liste des projets"
+        class="container-site pt-12"
+    >
         <ul class="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2">
-            <li v-for="project in filtered" :key="project.path">
+            <li
+                v-for="project in filtered"
+                :key="project.path"
+            >
                 <ProjectCard
                     :to="project.path"
                     :type="project.type"
@@ -80,5 +116,5 @@ const filters = [{ value: null, label: 'Tous' }, ...categories];
         </ul>
     </section>
 
-    <ContactBand/>
+    <ContactBand />
 </template>

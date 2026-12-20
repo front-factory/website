@@ -5,7 +5,10 @@ defineProps<{
 </script>
 
 <template>
-    <NuxtLink to="/" class="block">
+    <NuxtLink
+        to="/"
+        class="block"
+    >
         <img
             src="/images/logo.svg"
             alt="Front Factory"
@@ -14,7 +17,7 @@ defineProps<{
             :fetchpriority="priority ? 'high' : undefined"
             :loading="priority ? 'eager' : 'lazy'"
             class="block h-10 w-auto dark:hidden"
-        />
+        >
         <img
             src="/images/logo-dark.svg"
             alt="Front Factory"
@@ -22,6 +25,6 @@ defineProps<{
             :height="40"
             :loading="priority ? 'eager' : 'lazy'"
             class="hidden h-10 w-auto dark:block"
-        />
+        >
     </NuxtLink>
 </template>

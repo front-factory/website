@@ -1,4 +1,8 @@
-import { defineCollection, defineContentConfig, z } from '@nuxt/content';
+import {
+    defineCollection,
+    defineContentConfig,
+    z
+} from '@nuxt/content';
 
 export default defineContentConfig({
     collections: {
@@ -9,7 +13,11 @@ export default defineContentConfig({
                 prefix: '/realisations'
             },
             schema: z.object({
-                category: z.enum(['metier', 'design-system', 'migration-audit']),
+                category: z.enum([
+                    'metier',
+                    'design-system',
+                    'migration-audit'
+                ]),
                 type: z.string(),
                 year: z.string(),
                 summary: z.string(),

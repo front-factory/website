@@ -28,11 +28,24 @@ watch(isOpen, async (open) => {
         >
             <p class="text-[15px] leading-[1.55] text-body">
                 Ce site utilise Google Analytics pour mesurer son audience, uniquement si vous l’acceptez.
-                <NuxtLink to="/mentions-legales#cookies" class="font-medium text-ink underline underline-offset-2">En savoir plus</NuxtLink>
+                <NuxtLink
+                    to="/mentions-legales#cookies"
+                    class="font-medium text-ink underline underline-offset-2"
+                >En savoir plus</NuxtLink>
             </p>
             <div class="flex shrink-0 gap-3">
-                <BaseButton variant="outline" @click="decide('denied')">Refuser</BaseButton>
-                <BaseButton variant="outline" @click="decide('granted')">Accepter</BaseButton>
+                <BaseButton
+                    variant="outline"
+                    @click="decide('denied')"
+                >
+                    Refuser
+                </BaseButton>
+                <BaseButton
+                    variant="outline"
+                    @click="decide('granted')"
+                >
+                    Accepter
+                </BaseButton>
             </div>
         </div>
     </ClientOnly>

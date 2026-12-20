@@ -4,5 +4,5 @@ export function useNavActive() {
 
     return (to: string) => to === '/'
         ? route.path === '/'
-        : route.path === to || route.path.startsWith(`${ to }/`);
+        : route.path === to || route.path.startsWith(`${to}/`);
 }

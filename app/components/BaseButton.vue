@@ -44,8 +44,8 @@ const sizes = {
         class="inline-flex cursor-pointer items-center rounded-pill font-semibold"
         :class="[variants[variant], sizes[size]]"
     >
-        <slot name="leading"/>
-        <slot/>
-        <slot name="trailing"/>
+        <slot name="leading" />
+        <slot />
+        <slot name="trailing" />
     </component>
 </template>

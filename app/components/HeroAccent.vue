@@ -10,12 +10,15 @@ onMounted(() => {
         return;
     }
 
-    observer = new ResizeObserver(([entry]) => {
+    observer = new ResizeObserver(([
+        entry
+    ]) => {
         if (entry) {
             width.value = Math.round(entry.contentRect.width);
             height.value = Math.round(entry.contentRect.height);
         }
     });
+
     observer.observe(word.value);
 });
 
@@ -23,8 +26,11 @@ onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <template>
-    <span ref="word" class="relative inline-block text-accent">
-        <slot/>
+    <span
+        ref="word"
+        class="relative inline-block text-accent"
+    >
+        <slot />
         <span
             aria-hidden="true"
             class="pointer-events-none absolute inset-[6px_-10px_-4px] hidden border-[1.5px] border-dashed border-cyan bg-cyan/8 lg:block"

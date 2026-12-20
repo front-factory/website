@@ -8,7 +8,13 @@ const menuOpen = ref(false);
 const scrolled = ref(false);
 
 const nav = useTemplateRef<HTMLElement>('nav');
-const indicator = reactive({ left: 0, width: 0, visible: false });
+
+const indicator = reactive({
+    left: 0,
+    width: 0,
+    visible: false
+});
+
 // Becomes true once the sliding indicator is measured: until then the active link paints its own background (SSR).
 const placed = ref(false);
 // Link under the indicator: the active one (-1: none, indicator hidden).
@@ -33,11 +39,19 @@ function onScroll() {
     scrolled.value = window.scrollY > 0;
 }
 
-watch([activeIndex, () => navLinks.value.length], placeIndicator, { flush: 'post' });
+watch([
+    activeIndex,
+    () => navLinks.value.length
+], placeIndicator, {
+    flush: 'post'
+});
 
 onMounted(() => {
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+
+    window.addEventListener('scroll', onScroll, {
+        passive: true
+    });
 
     placeIndicator();
     // Link widths depend on the font; the observer also covers resizes and the nav leaving `display: none`.
@@ -60,7 +74,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
         :class="scrolled ? 'bg-glass-bar shadow-[0_1px_0_var(--line)] backdrop-blur-md' : ''"
     >
         <div class="container-site grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-6 nav:grid-cols-[auto_minmax(0,1fr)_auto]">
-            <AppLogo priority class="max-md:[&_img]:h-8"/>
+            <AppLogo
+                priority
+                class="max-md:[&_img]:h-8"
+            />
 
             <nav
                 ref="nav"
@@ -81,7 +98,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                     aria-hidden="true"
                     class="pointer-events-none absolute top-1.5 h-10 rounded-pill bg-sel transition-[left,width,opacity] duration-[.35s,.35s,.2s] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
                     :class="indicator.visible ? 'opacity-100' : 'opacity-0'"
-                    :style="{ left: `${ indicator.left }px`, width: `${ indicator.width }px` }"
+                    :style="{ left: `${indicator.left}px`, width: `${indicator.width}px` }"
                 />
             </nav>
 
@@ -92,24 +109,47 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
                     class="inline-flex size-11 cursor-pointer items-center justify-center rounded-pill border border-line bg-bg text-ink"
                     @click="toggleTheme"
                 >
-                    <span class="flex dark:hidden"><Icon name="tabler:moon" size="18"/></span>
-                    <span class="hidden dark:flex"><Icon name="tabler:sun" size="18"/></span>
+                    <span class="flex dark:hidden"><Icon
+                        name="tabler:moon"
+                        size="18"
+                    /></span>
+                    <span class="hidden dark:flex"><Icon
+                        name="tabler:sun"
+                        size="18"
+                    /></span>
                 </button>
-                <div v-if="SHOW_AVAILABILITY" class="hidden whitespace-nowrap md:block nav:hidden">
-                    <AvailabilityBadge/>
+                <div
+                    v-if="SHOW_AVAILABILITY"
+                    class="hidden whitespace-nowrap md:block nav:hidden"
+                >
+                    <AvailabilityBadge />
                 </div>
                 <div class="hidden nav:block">
-                    <BaseButton to="/contact" class="whitespace-nowrap">
+                    <BaseButton
+                        to="/contact"
+                        class="whitespace-nowrap"
+                    >
                         <template #leading>
-                            <Icon name="tabler:mail" size="18"/>
+                            <Icon
+                                name="tabler:mail"
+                                size="18"
+                            />
                         </template>
                         Me contacter
                     </BaseButton>
                 </div>
                 <div class="nav:hidden">
-                    <BaseButton variant="dark" size="sm" aria-haspopup="dialog" @click="menuOpen = true">
+                    <BaseButton
+                        variant="dark"
+                        size="sm"
+                        aria-haspopup="dialog"
+                        @click="menuOpen = true"
+                    >
                         <template #leading>
-                            <Icon name="tabler:menu-2" size="18"/>
+                            <Icon
+                                name="tabler:menu-2"
+                                size="18"
+                            />
                         </template>
                         Menu
                     </BaseButton>
@@ -117,5 +157,5 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
             </div>
         </div>
     </header>
-    <MobileMenu v-model:open="menuOpen"/>
+    <MobileMenu v-model:open="menuOpen" />
 </template>

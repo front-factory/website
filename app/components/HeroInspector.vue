@@ -14,12 +14,15 @@ onMounted(() => {
         return;
     }
 
-    observer = new ResizeObserver(([entry]) => {
+    observer = new ResizeObserver(([
+        entry
+    ]) => {
         if (entry) {
             width.value = Math.round(entry.contentRect.width);
             height.value = Math.round(entry.contentRect.height);
         }
     });
+
     observer.observe(box.value);
 });
 
@@ -27,8 +30,11 @@ onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <template>
-    <span ref="box" class="relative inline-flex">
-        <slot/>
+    <span
+        ref="box"
+        class="relative inline-flex"
+    >
+        <slot />
         <span
             aria-hidden="true"
             class="pointer-events-none absolute inset-[-7px] hidden rounded-pill border-[1.5px] border-dashed border-cyan lg:block"

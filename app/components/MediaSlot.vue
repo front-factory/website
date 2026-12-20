@@ -12,7 +12,15 @@ withDefaults(defineProps<{
 
 <template>
     <div class="overflow-hidden bg-surface">
-        <NuxtImg v-if="src" :src="src" :alt="alt" class="size-full object-cover"/>
-        <span v-else class="grid size-full place-items-center text-[13px] text-muted">{{ label }}</span>
+        <NuxtImg
+            v-if="src"
+            :src="src"
+            :alt="alt"
+            class="size-full object-cover"
+        />
+        <span
+            v-else
+            class="grid size-full place-items-center text-[13px] text-muted"
+        >{{ label }}</span>
     </div>
 </template>
